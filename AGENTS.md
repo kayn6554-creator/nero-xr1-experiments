@@ -90,3 +90,8 @@ First search the repository, the exact source snapshots, and the dated handoff. 
 - Piper first run must use `experiments/piper-nero-ee-mix/preflight_atlas.sh` after the repository/package is available on Atlas. This script is read-only and not yet remotely validated; it does not authorize training or prove NPU availability.
 - The companion-project launcher calls `sync_config()` before its check-only exit and may create/copy config files. Do not describe it as a strictly read-only preflight. For current Atlas source, use the exact Atlas-export launcher hash recorded in the Piper workstream.
 - The current mixed-training plan expects 8 NPU workers. A one-device visibility setting changes sampler steps; do not use 18,246 steps unless the runtime JsonDataset and distributed topology still produce 6,082 steps/epoch.
+
+
+## 2026-12-01 review update
+
+Read `docs/REPO-AUDIT-2026-12-01.md` after the dated handoff. Treat earlier local test counts as historical; the new report states current-session checks separately. Atlas access, training, service changes and robot actions require authorization beyond repository maintenance. Read-only preflight imports third-party libraries and is not a zero-overhead, guaranteed zero-cache-write operation.

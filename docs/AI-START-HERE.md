@@ -114,3 +114,8 @@ bash experiments/piper-nero-ee-mix/run_companion_tests.sh
 ```
 
 不要为了修复 pytest 导入路径而修改原始 `source-project-v0.2.0-preview/` 归档。
+
+
+## 2026-12-01 最新复核
+
+继续工作前读 [实际复核报告](REPO-AUDIT-2026-12-01.md) 与逐文件证据清单。项目现场状态仍来自 2026-11-26 用户报告，未经本轮远端复测。两条实验线保持独立；本地维护授权不包含 Atlas 检查、训练或真机操作。

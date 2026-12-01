@@ -373,3 +373,19 @@ depth_scale
 4. 依据第 11 节文件地图完成 Client → MessagePack → 113 server 的 depth 字段设计，再开始模型融合。
 
 当前仓库仍没有真实 RGB-D episode、相机标定文件、完整 ROS 驱动工作空间或 113 当前运行服务的完整源码。因此，Dataset episode join、实际深度质量和端到端推理必须等真实文件/机器访问后确认。
+
+
+## 16. 2026-12-01 分阶段验收与公平对照（规划）
+
+每阶段记录代码提交、数据split和预处理hash、结果及未解决项：
+
+| 阶段 | 进入下一阶段的证据 |
+|---|---|
+| 数据闭环 | 真实episode的JSON→episode→frame join；两路RGB/depth帧数、时间戳、全零率与标定来源；全缺深度显式失败；短episode重启回读通过 |
+| 输入契约 | Client、MessagePack、113、Dataset、Collate一致的camera顺序、单位、validity和缺帧策略；深度禁用颜色增强，度量缩放一致；先用合成数据测试异常输入 |
+| 权重/预算 | M5旧参数严格匹配、新模块allowlist；完整prompt与visual token数不被截断；实测显存、吞吐及推理延迟；此阶段需要资源授权 |
+| Pilot | 相同held-out episode、任务、seed与初始化，RGB-only重新微调对照和RGB-D拥有可比optimizer更新预算；记录新增token算力成本，避免把更多训练量误认为深度收益 |
+| 消融 | front-only、wrist-only、depth-off及失效/噪声深度；按场景统计成功率、误差、碰撞和干预，报告样本数与不确定性 |
+| 部署 | 离线→服务Dry→Client Dry通过；独立目录/端口、回退M5；每次真机Live另获明确授权 |
+
+这些是验收清单，未表示已实现。缺真实RGB-D样例仍阻塞episode join的最终实现；内外参未知时不得把点云宣称为已标定机器人base坐标。

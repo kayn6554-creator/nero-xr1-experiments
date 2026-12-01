@@ -68,3 +68,8 @@ M0–M5 的模型差异、训练布局、部署细节和实验协议保留在 `d
 - Piper 混训新增 [Atlas 只读前检](experiments/piper-nero-ee-mix/preflight_atlas.sh) 与真实 `JsonDataset` 检查工具；尚未在 Atlas 实测。
 - M6 深度录制修复了 episode 开头缺失深度帧造成的 RGB-D frame_index 错位风险，见 `code/collector/nero_depth.py` 和 `tests/test_nero_depth_alignment.py`；尚未部署到 102。
 - Piper 伴随工程本地测试入口：`bash experiments/piper-nero-ee-mix/run_companion_tests.sh`。
+
+
+## 2026-12-01 复核入口
+
+最新仓库/附件核对、证据等级与剩余阻塞见 [实际复核报告](docs/REPO-AUDIT-2026-12-01.md)。107 个原包文件与 main 指纹一致；尚未成功训练或部署的状态不变。

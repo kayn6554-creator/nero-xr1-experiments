@@ -1,0 +1,758 @@
+{
+  "date": "2026-12-01",
+  "base_commit": "e23da02e135412bbcc151508137d5b117037ac13",
+  "method": "Uploaded bytes SHA256 against source manifest; Git blob SHA1 against connected GitHub recursive tree",
+  "files_checked": 107,
+  "python_ast_files": 46,
+  "files": [
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/.gitignore",
+      "sha256": "9379321fe0c3a62361d2ac0ad77a7802d8e794b6f13708d2878ce988b8f84a41",
+      "git_blob": "d2fd2f08daadcf15ff250476e2b93b4c10c21dd6",
+      "bytes": 100,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/CHANGELOG.md",
+      "sha256": "b8e0e8227dda320a1ad908203736708baf908ce13d493babf77e71ff4b1b98cb",
+      "git_blob": "17719326333f8424e111b23640400314a1531d94",
+      "bytes": 1075,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/PROJECT_STATUS.md",
+      "sha256": "314648129a31c11aa750f082e909faf18ceea0eb27ce514e28882d304a8ac0cb",
+      "git_blob": "dc457bdcd8ec7d3154c90cd201c2b95780c74060",
+      "bytes": 4547,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/README.md",
+      "sha256": "6467142298d5d87191eaea26f78251ec040d17ed8f37675c2399d6947dc8b38f",
+      "git_blob": "6a6e966acc1e41e9e0e5b02ece4deb5b4796c9a2",
+      "bytes": 4394,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/configs/config.yaml",
+      "sha256": "8952b16c35c5d1d88a7bbffa09d949784fe394413d4eaeaedaf9919d63d701f0",
+      "git_blob": "d2f810a38f68f26075002d0208d7364df2c28f54",
+      "bytes": 108,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/configs/data/nero3_ee_20261110_reference.yaml",
+      "sha256": "dcdac8120639195f85e1d881847992b29531ee510e4fe91a266063b97ca1a647",
+      "git_blob": "449f4810750e767e7f6db8035723fd68d99c3432",
+      "bytes": 60846,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/configs/data/nero3_piper_ee_sb_20261125.yaml",
+      "sha256": "87013c178b1353c771bfe45be0142fc07daf9e0f42ef16d2f89c9145b2fea0a2",
+      "git_blob": "1a5bc5531d4c299cce27ff1cbe64b05d0f91941c",
+      "bytes": 17806,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/configs/deployment/nero_ee_sb_metadata.example.json",
+      "sha256": "d71c96238d3bbcfd87cbd4708ef1763bcd5215a02350ea6e2353112372503e77",
+      "git_blob": "f3f56e96157163fb1856a87567bd8cf5794fdadb",
+      "bytes": 752,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/configs/model/posttrain_nero_ee_full_reference.yaml",
+      "sha256": "bb49fc7bddabbd67411d8492bf8d1340416e776326666ef75358e031557b42b3",
+      "git_blob": "04934a50da785819b815decbd5f5141031c93a6a",
+      "bytes": 712,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/configs/model/posttrain_nero_ee_sb_full.yaml",
+      "sha256": "617f445b9d8ef3f2e25f65b2be2a8417c8b0d600e1108ab11c05cc7b2bba3fa7",
+      "git_blob": "ae5d73a067c5f045ff8955e41a887ba9e6189ae5",
+      "bytes": 715,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/configs/trainer/deepspeed_npu_bf16_zero2.yaml",
+      "sha256": "6ebdf2a42f17ee01f61da0936701f1d38be2eff4db1c0810ee77687fd106c21a",
+      "git_blob": "a6e9b5b9ecbd6dd9b3f7f9553b6d9392e57b12fc",
+      "bytes": 927,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/docs/00-project-overview.md",
+      "sha256": "af8ac2e7ca96f7ae3d207a6ba5135f943f2f0fec3b728f854c174206127832e0",
+      "git_blob": "51ec912a61b9853efbe66607cf6f2d260146beb5",
+      "bytes": 1505,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/docs/01-system-architecture.md",
+      "sha256": "8b6eb13527084997ec3c411d87d6e9bcc4cf283e9fd9e5c2b7e8c21ad3ce4aa8",
+      "git_blob": "5ec85253f8dca8774e67eea3b546c9c4e655e9c3",
+      "bytes": 3011,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/docs/02-data-and-action-contract.md",
+      "sha256": "dbb9be8846cab967ac468ddc2cc3f7c2bad938b5fb1c77b342370ef7d10e9bb3",
+      "git_blob": "9efeb3ca2f0b163d9d39170f9cab9db975079808",
+      "bytes": 2504,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/docs/03-atlas-environment.md",
+      "sha256": "792df9c8840623d00ce1ac5c36672a1df86aed03d6b6d1c6b30a17392084b1ec",
+      "git_blob": "ddf22aa23305d370ef0ea4650bfa3c41cc360fe4",
+      "bytes": 1613,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/docs/04-training-guide.md",
+      "sha256": "a5d1067dd673f1c64482f0615d130c4a32b0d65ad3f4d2b9c19688cf65208a60",
+      "git_blob": "e91665fe9abc881e0606261a2bc27d485b1b38eb",
+      "bytes": 3362,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/docs/05-checkpoint-and-resume.md",
+      "sha256": "02eecdbdbe2e26fa457a61d3e2bd52b1ebb91b116d90f0c85660b2f61210ad1a",
+      "git_blob": "a160d5c988e26a7dec6c87d219c8ede0c3978429",
+      "bytes": 3215,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/docs/06-nero-deployment.md",
+      "sha256": "205227427238a549f763bc4b071c82bcc3156fea82afaf2f7af5c9dac489477f",
+      "git_blob": "147ae1509af08b3ec3128f666cbff825ea17df34",
+      "bytes": 2912,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/docs/07-experiment-and-evaluation.md",
+      "sha256": "3815abcd83daac7f0023df1fd60bc65f2a35485f87ad5ca410cb8e7e72c919c9",
+      "git_blob": "3ec24819b5644ebf6551b32ddca16861cbd81b9f",
+      "bytes": 1213,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/docs/08-troubleshooting.md",
+      "sha256": "2fdb1b8d138c8e78813905cb87353d0ce14c7d6be577c8ee5a9cb3e702777bd5",
+      "git_blob": "e64126764c5363a8f4e7b32a274b3ba43d3fcf29",
+      "bytes": 1554,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/docs/09-nero-xr1-integration.md",
+      "sha256": "5d20570786578c5984563afe66bf6fa494b365680501985c998e7bda2a695135",
+      "git_blob": "d9fb33d8f10eaa27a93ff81b31068136a38c6101",
+      "bytes": 8159,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/docs/10-epoch3-checkpoint-lineage.md",
+      "sha256": "2adcdc84121d2ebf62aea871d3b3a97cbfc099d648609d10d376ed329778bf9c",
+      "git_blob": "cf469df6a2f1cdae4dc528d1df8791e58c14381b",
+      "bytes": 3839,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/docs/11-real-robot-safety.md",
+      "sha256": "25ba840d7ba86607330c87448463b13bcf11da044bec2bd4b24ae77dd4edb657",
+      "git_blob": "3a0dc99b8cf466417c145d256c4d96983efaaa89",
+      "bytes": 2267,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/manifests/atlas-server-source-snapshot.json",
+      "sha256": "04d656fb51e06bcfaa4926a1bd02b71d249f5cba575626b768e7081f2bc919e2",
+      "git_blob": "5f24e397d5e249a678e59775d093c7da0491100b",
+      "bytes": 1089,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/manifests/dataset_manifest.json",
+      "sha256": "0fb069aade94c17a37ab9b0da8b0f236c527d746838e66463f1fb0eea809bde5",
+      "git_blob": "9c67210b7bfb6bfacd3634fd4df780b3ce153231",
+      "bytes": 1547,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/manifests/dependencies/requirements_locked.txt",
+      "sha256": "c7aaf76d5b28504fd9f18f22617ab7b4d84d4bfe892fc4610b340538586b8e33",
+      "git_blob": "8a63399322d0abb09f28cb341b1ac80f1a0ba266",
+      "bytes": 8207,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/manifests/dependencies/wheel_urls_aarch64_cp311.txt",
+      "sha256": "40066d5c58bad1ec103b9b3b8a598cc90c909adb8a2834bc889c09630283da50",
+      "git_blob": "f97340ed87014c678bc87e8d37b9befd69aa5198",
+      "bytes": 14741,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/manifests/deployment-contract.md",
+      "sha256": "7f6100a880f9e3b16c3a18e52d508908d6d039b846e992845db4df83b967e7c3",
+      "git_blob": "c5333858f308fa0fbe9443bf0a15cfff7eeee9b0",
+      "bytes": 1100,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/manifests/nero-xr1-experiments.json",
+      "sha256": "19c6503de94aeaed0b8f7354573db44346d29dd041bf0afaf5da0ba777400629",
+      "git_blob": "39e53b4aef59f15db50ee773a53ee6004e53397a",
+      "bytes": 992,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/manifests/project-layout.md",
+      "sha256": "a655cc8831c0bec01d941d5a38a2333e1aa0d90887d74f66c8e2f48db7bae37c",
+      "git_blob": "56336fa763fd466df9ee1eea391796f97e7c3fe6",
+      "bytes": 812,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/manifests/upstream-file-map.md",
+      "sha256": "54d0ab957fdc33292602ab12906136a397aeafd260fb319c11863e4f7deebb35",
+      "git_blob": "5b1b2597f8b115165c0c8fc1b6c8bdd14e379fc4",
+      "bytes": 3397,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/patches/collector/README.md",
+      "sha256": "151e09718b4c03ab5913e9e31f62e8fc30f8ff670e1eafa501544e4c31d969a9",
+      "git_blob": "303e32e07ea014f759553bcb6ab127f95b08ddc6",
+      "bytes": 956,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/patches/inference/README.md",
+      "sha256": "5a4792237878b7ffd376667a1120cb454cdcf01374c1449a5f44ac503bf7e260",
+      "git_blob": "fa2f81c9159d5907a44043f0aec62a40d4f9c88f",
+      "bytes": 930,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/patches/xr1/README.md",
+      "sha256": "f72102eea42f276a034cf5d75fe3f5b5993101f4a3091d220cfb1ead8602e871",
+      "git_blob": "625a0166b82a859ec59d1288965b5924d6b0153d",
+      "bytes": 923,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/patches/xr1/apply_ee_sb.py",
+      "sha256": "d7c4f4b46ad5ad2c7606ef2924da6a89939f7917618e2293f7dbc376b751731d",
+      "git_blob": "0fa1f808ec98be9dfa1b5f38600db58decdca35b",
+      "bytes": 9382,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/patches/xr1/nero_ee_sb.patch",
+      "sha256": "5c8dc06d6ec9ffb9d8320ed9e4d3201db9524832df1c71f9497d8d48d4880525",
+      "git_blob": "975f6e29cf950bd27c134a633c27d4bd9288ccf2",
+      "bytes": 8150,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/patches/xr1/overlay/mibot/utils/ef_align.py",
+      "sha256": "4ac1a0518b8ab469890e1612ed6da79d9a0ffba4fe62baa0e6b6e1c827dca39b",
+      "git_blob": "af1279bae94a687d1498761623465b1eb82e07b6",
+      "bytes": 2581,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/patches/xr1/overlay/mibot/utils/piper_kin.py",
+      "sha256": "114240a599a787bf4c0b3597ed6b3516906fc989c5d867f3f520eefa331b1097",
+      "git_blob": "e07e09a7028dfe8d0bc2a2104f64bb2d02dcb7dc",
+      "bytes": 3044,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/patches/xr1/patch-application.md",
+      "sha256": "f4db20beee83eae263b858a6181f6325dcdae4727849d36439ef5c5adbbbf512",
+      "git_blob": "748a79628261422337e0e141d98c19cc02711694",
+      "bytes": 842,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/pyproject.toml",
+      "sha256": "ab3fef803f8fccd7ba69f7490051215302c48c6ed7d0165bc1b06fe3a5c39f7d",
+      "git_blob": "70f942d387bf70f8b0305d5818ac713182a70df3",
+      "bytes": 465,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/references/HANDOFF_SUMMARY_20261125.md",
+      "sha256": "5b450469cbb6e2b57d0dcd19f49fd8d39957a2889cdb4438920ec41d12dbe3eb",
+      "git_blob": "936b73de8452173041bc465aa37d32b8081a0ec4",
+      "bytes": 3575,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/references/baseline-xr1/mibot/data/datasets/json_dataset.py",
+      "sha256": "804cabcfa65a4778f3462b3273f06269ee562f27c46d4471c1c7db925acd6c86",
+      "git_blob": "76c8755b84c0341dc39929a17c0a67139b3b8d6a",
+      "bytes": 23321,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/references/baseline-xr1/mibot/utils/io.py",
+      "sha256": "3f3ff928ca71c746fd9f0d53f7d972ff7ee9d7f1defcf74af150343c8085f600",
+      "git_blob": "bff5854707f0fc69606856053beac58f6f4cfe33",
+      "bytes": 12546,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/references/nero-xr1-experiments/README.md",
+      "sha256": "ec9e2115428228f3352a2df859cba6f458482a3ac5c3cb9898f0265bd76af435",
+      "git_blob": "3409068eece0a0e68ad841c285f9045680ca2a97",
+      "bytes": 1960,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/references/nero-xr1-experiments/code/xr1-overlay/mibot/utils/ef_align.py",
+      "sha256": "4ac1a0518b8ab469890e1612ed6da79d9a0ffba4fe62baa0e6b6e1c827dca39b",
+      "git_blob": "af1279bae94a687d1498761623465b1eb82e07b6",
+      "bytes": 2581,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/references/nero-xr1-experiments/code/xr1-overlay/mibot/utils/nero_kin.py",
+      "sha256": "1d85050e76b42915b1935cea043783433429e6fb352dc5665d0d68c105c922d7",
+      "git_blob": "ada3bee3b954c2f22e02c5d47487057de8c24a2f",
+      "bytes": 5077,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/references/nero-xr1-experiments/code/xr1-overlay/mibot/utils/nero_steps.py",
+      "sha256": "f881aa083ecd105a35fb2cffb16e88fee86f4512b0b2d6a3ab053dbfb17c0f6a",
+      "git_blob": "4c4d0ab4f7d8b78f71d024dd6e6a869bdb3eb44c",
+      "bytes": 5459,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/references/nero-xr1-experiments/code/xr1-overlay/mibot/utils/piper_kin.py",
+      "sha256": "114240a599a787bf4c0b3597ed6b3516906fc989c5d867f3f520eefa331b1097",
+      "git_blob": "e07e09a7028dfe8d0bc2a2104f64bb2d02dcb7dc",
+      "bytes": 3044,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/references/nero-xr1-experiments/source-map.md",
+      "sha256": "0f62c140961ba780bfdc6a65d89baade6b71f627f3391853414c5f628a1fd0d0",
+      "git_blob": "5135a618c84b9988b98360714c2cb95027c6abf3",
+      "bytes": 3544,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/references/patched-xr1/mibot/data/datasets/json_dataset.py",
+      "sha256": "c2621be74f3344bbdb8faec5f204665575ff3e21485470eaf619346cfe7e3a48",
+      "git_blob": "0c8c8dd6f93aec163250aecf4036e34a57aa40fe",
+      "bytes": 27191,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/references/patched-xr1/mibot/utils/io.py",
+      "sha256": "b55f9b4f2b84f79e528bb662d2068b56dfeff32e2de804f45c2c9a36e46e05cb",
+      "git_blob": "f35ac088344ab008e19ce6f2b6b54d92a8d0e261",
+      "bytes": 12668,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/references/source-archive-inventory.md",
+      "sha256": "ccd6084d6a6f145eb15c330e9192e0a03e904580b47c26273624a89aba0472f8",
+      "git_blob": "8550c975f844cacbc14351edbe1cc23e71202c84",
+      "bytes": 806,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/references/upstream/mibot/server/deploy.py",
+      "sha256": "b92534ac7de0d86320c8f39bcafa506027e55aa2f784d40937fa0b379b53f5cb",
+      "git_blob": "09f618bcc2086b23a965cd25e6684935d87f56e8",
+      "bytes": 3262,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/references/upstream/mibot/server/runtime/server.py",
+      "sha256": "ea8f32c5ab2d07846c21bc71fa0dc3bf000874af34f4e89bf1a97a8989b40b6a",
+      "git_blob": "2e3e01ef218ddce4fda203dc9275c110cb0b3371",
+      "bytes": 4683,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/references/upstream/mibot/utils/ef_align.py",
+      "sha256": "4ac1a0518b8ab469890e1612ed6da79d9a0ffba4fe62baa0e6b6e1c827dca39b",
+      "git_blob": "af1279bae94a687d1498761623465b1eb82e07b6",
+      "bytes": 2581,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/references/upstream/mibot/utils/io.py",
+      "sha256": "b55f9b4f2b84f79e528bb662d2068b56dfeff32e2de804f45c2c9a36e46e05cb",
+      "git_blob": "f35ac088344ab008e19ce6f2b6b54d92a8d0e261",
+      "bytes": 12668,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/references/upstream/mibot/utils/nero_kin.py",
+      "sha256": "1d85050e76b42915b1935cea043783433429e6fb352dc5665d0d68c105c922d7",
+      "git_blob": "ada3bee3b954c2f22e02c5d47487057de8c24a2f",
+      "bytes": 5077,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/references/upstream/scripts/serve_openpi_policy.py",
+      "sha256": "b6206fa3e4dabebcd475b780956e3b764e079ae6fa05e49004a0c98ac2902ca5",
+      "git_blob": "ecb56ecd7c211bf30ad4fb738562daea0dc00b57",
+      "bytes": 21105,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/scripts/README.md",
+      "sha256": "644175cad0694a1b7a6b40b5317d264602480c29e6dd7f7f7eb8e9f4db63e8f2",
+      "git_blob": "3c991bdb31df9f43dec229170c766c223eb722c7",
+      "bytes": 987,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/scripts/atlas/check_environment.sh",
+      "sha256": "cf9f2bbf0343bdd9ade4ca84f77b098d9cc5ee7e460dbc538a866dc9622eca4b",
+      "git_blob": "972958f2f2414abebab305fefce8132b50d6ab45",
+      "bytes": 1792,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/scripts/atlas/train_nero_piper_ee_sb.sh",
+      "sha256": "02e8c0d85493f60c2deae2ac9e45a36724c231d78c7bc939fa3a181b2b96e720",
+      "git_blob": "94506e995ea1441581f765c7f65297f2fee69ee9",
+      "bytes": 6369,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/scripts/data/make_ee_sb_config_reference.py",
+      "sha256": "0eed83963d2b733540ba01bec0eb1b2efe6d6c921677bfd3a92c3fb1f3fab957",
+      "git_blob": "3d0521363f7f49537004300722b0fbf4db746cb8",
+      "bytes": 11097,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/scripts/deployment/inspect_deployment_artifact.py",
+      "sha256": "0546866eeb5f37898b76d340c29f15ee825730ef01210a06a88afee29089d748",
+      "git_blob": "d9af40955496f720ff8a2f2f783a9bd014bfb417",
+      "bytes": 2605,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/scripts/training/inspect_checkpoint.py",
+      "sha256": "1dbd1385ccc4ac1c4b5c4c639c4acd27c9b3d68d01ade7e8c2b1564f9e5f00a6",
+      "git_blob": "842a9a0eb2575b01c30557d1118a256470c749ea",
+      "bytes": 1350,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/scripts/training/resume_training.sh",
+      "sha256": "7255d3298b8e423d41be4726e1a1f3c42df09e41993186ede89024a20751f24d",
+      "git_blob": "93c86e0ffe13af349d4f9dcf8c99b24144d7757b",
+      "bytes": 537,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/scripts/validation/mix_dataset_utils.py",
+      "sha256": "130104f2cc702a3d7f8ac5b4bbd538068fea1b21ed85e6ad785ac76647d5b9cf",
+      "git_blob": "bd9f3fcb73e0fc170575310881e6c4d9c481bbb4",
+      "bytes": 6787,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/scripts/validation/plan_training_steps.py",
+      "sha256": "3050a1583b898886e4b299bad024a146f517304086c42fe2bb582013153edc12",
+      "git_blob": "eb6cecf6859d80dbeba7fcaa8c8a941aaaee1c95",
+      "bytes": 1208,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/scripts/validation/validate_batch.py",
+      "sha256": "ec2e6207d6ee280e3c02d0db45ba18ada8712470d8b7f60bfe88ee55588ca481",
+      "git_blob": "d9e1b87d88862b325d79daf1d10add244bfe4a40",
+      "bytes": 3156,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/scripts/validation/validate_mix_dataset.py",
+      "sha256": "28c7b1c58577daca27c277fc9b1638fab673e5a7bb633d6f8559d0cf0e1cb747",
+      "git_blob": "22dcf54afc6002908eb5a43191c4d9a62b905826",
+      "bytes": 814,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/src/nero_piper_ee/__init__.py",
+      "sha256": "89535d568b9863df4e063d01c73297eb4419d93ee79aeab0e64eccbb10b97932",
+      "git_blob": "8a2a5b25e36f33569bcf3b638735ac189ceec42a",
+      "bytes": 57,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/src/nero_piper_ee/deployment/__init__.py",
+      "sha256": "aa0d2f366aa697c53b5de5756e48f976f7aa3134817788958098c6e4dde1a45d",
+      "git_blob": "158f9eb173f7dd51692f30ab26130a2605a715dd",
+      "bytes": 32,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/src/nero_piper_ee/deployment/ee_to_nero.py",
+      "sha256": "001be54585bc185bd4afa650e3e8431d137d361ca31fe25aa59bb23267817088",
+      "git_blob": "fff35f5ac33d71e6122028c82bca712db5b46091",
+      "bytes": 11274,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/src/nero_piper_ee/deployment/nero_ee_sb_server_adapter.py",
+      "sha256": "11612adbb056a97d5a3c4e95d9ba200d1349cc9bee99b8aa7801ee3b729688a4",
+      "git_blob": "bc6245b68ab6729dcbc42e274d2c8383e5dab922",
+      "bytes": 2520,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/tests/conftest.py",
+      "sha256": "a66f034e4781fda0fb069aa86394418e7dc96a173c10256752a25c0cec0fe39a",
+      "git_blob": "353e8197e16184a711f98f232f511884527e4657",
+      "bytes": 277,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/tests/test_dwell_filter.py",
+      "sha256": "6facc7abb2908ace4beb28323d1555157140a5a362c34bfc797ab84071bbe892",
+      "git_blob": "3ae7bde9ed2a6fafcae90e116d657c89f5ec4811",
+      "bytes": 646,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/tests/test_ee_to_nero.py",
+      "sha256": "79b851b9a4f3dc444465d7ac473ce7728ea0d0eae0edde43c9f268610a652a48",
+      "git_blob": "515f1369a078872afb384e463813f64d6692189e",
+      "bytes": 1678,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/source-project-v0.2.0-preview/tests/test_nero_ee_sb_adapter.py",
+      "sha256": "81e6afe68e8bc34fc56da9e1b692aaf8d83a958491213560702db98c94865afc",
+      "git_blob": "3bd1bbb80b23f78dd898fa934928aff40e350788",
+      "bytes": 3852,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/atlas-export-20261126/atlas_new/train_nero_piper_ee_sb.sh",
+      "sha256": "265da9feb4f9204952a0076ba5d14b33d66933cb89bf01bcdc8195fdcc104d81",
+      "git_blob": "2280bc11fcc97ab29217086268a9dfbcc75418c1",
+      "bytes": 4160,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/atlas-export-20261126/atlas_new/venv_piper_ef_freeze.txt",
+      "sha256": "6772ffeacae07a5e58727eb632075f7adfa7295a3c357910eff1aecd554a0a03",
+      "git_blob": "c8976efb2b42d31c521df6d99513eb40f34ec604",
+      "bytes": 1795,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/atlas-export-20261126/xr1_overlay/pyproject.toml",
+      "sha256": "b4262d98d186b548db25f4134967aa78b2066b4324baaa44c446dce863ab818a",
+      "git_blob": "00e6ed2134435346d11526d3b30afff7fb291963",
+      "bytes": 888,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/atlas-export-20261126/xr1_overlay/uv.lock",
+      "sha256": "91216bdc1c575542cca282f8ac5e9626752d24ef2f86126e731cb1b65c3afd78",
+      "git_blob": "abf02e5728bb6258fb0699b1225e2644af37ba1d",
+      "bytes": 704440,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/atlas-export-20261126/xr1_overlay/tools/train.py",
+      "sha256": "e93b4d8e17d281aafd5df517c7748d982b18d3e610c4fd695ae7bede0a61e9c2",
+      "git_blob": "b10925ae38ec0557628ca3ef996e54f20c4ba841",
+      "bytes": 10937,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/atlas-export-20261126/xr1_overlay/scripts/train.sh",
+      "sha256": "604e8c5fc692ba4dbd3f6efe8f1e5df20cd54d347c5e1b222136875f2ab30650",
+      "git_blob": "d93433eb5cb380f7977f8ac7ff3ea17077084bd4",
+      "bytes": 645,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/atlas-export-20261126/xr1_overlay/scripts/train_910c_full_joint.sh",
+      "sha256": "076bf7d6f9fc4952ae2b65e6b7e2e64bae731de7af820ce5442beb95778ab430",
+      "git_blob": "a8a884d8c6dae87845a7a5f9d519347df26e9000",
+      "bytes": 4412,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/atlas-export-20261126/xr1_overlay/scripts/serve_openpi_policy.py",
+      "sha256": "b6206fa3e4dabebcd475b780956e3b764e079ae6fa05e49004a0c98ac2902ca5",
+      "git_blob": "ecb56ecd7c211bf30ad4fb738562daea0dc00b57",
+      "bytes": 21105,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/atlas-export-20261126/xr1_overlay/scripts/plan_json_epochs.py",
+      "sha256": "4be12735b4da64f8e254df8fe6f55f459fc29bda827b36315d69f8dace5d3c4b",
+      "git_blob": "c39c5c218a60626efbb1ba13758895f72c116e4e",
+      "bytes": 2262,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/atlas-export-20261126/xr1_overlay/scripts/panhe/apply_ee_sb.py",
+      "sha256": "d7c4f4b46ad5ad2c7606ef2924da6a89939f7917618e2293f7dbc376b751731d",
+      "git_blob": "0fa1f808ec98be9dfa1b5f38600db58decdca35b",
+      "bytes": 9382,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/atlas-export-20261126/xr1_overlay/scripts/panhe/make_ee_sb_config.py",
+      "sha256": "0eed83963d2b733540ba01bec0eb1b2efe6d6c921677bfd3a92c3fb1f3fab957",
+      "git_blob": "3d0521363f7f49537004300722b0fbf4db746cb8",
+      "bytes": 11097,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/atlas-export-20261126/xr1_overlay/scripts/panhe/train_nero.sh",
+      "sha256": "7e509f4a6da063bf520be634de20e31edec693ac3acc95b5c0cb793619fa870d",
+      "git_blob": "c1c170f9b0e48af2a60ed2e093fee196672c350e",
+      "bytes": 2648,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/atlas-export-20261126/xr1_overlay/scripts/panhe/HANDOFF_SUMMARY_20261125.md",
+      "sha256": "5b450469cbb6e2b57d0dcd19f49fd8d39957a2889cdb4438920ec41d12dbe3eb",
+      "git_blob": "936b73de8452173041bc465aa37d32b8081a0ec4",
+      "bytes": 3575,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/atlas-export-20261126/xr1_overlay/scripts/panhe/requirements_locked.txt",
+      "sha256": "c7aaf76d5b28504fd9f18f22617ab7b4d84d4bfe892fc4610b340538586b8e33",
+      "git_blob": "8a63399322d0abb09f28cb341b1ac80f1a0ba266",
+      "bytes": 8207,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/atlas-export-20261126/xr1_overlay/scripts/panhe/wheel_urls_aarch64_cp311.txt",
+      "sha256": "40066d5c58bad1ec103b9b3b8a598cc90c909adb8a2834bc889c09630283da50",
+      "git_blob": "f97340ed87014c678bc87e8d37b9befd69aa5198",
+      "bytes": 14741,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/atlas-export-20261126/xr1_overlay/mibot/utils/io.py",
+      "sha256": "b55f9b4f2b84f79e528bb662d2068b56dfeff32e2de804f45c2c9a36e46e05cb",
+      "git_blob": "f35ac088344ab008e19ce6f2b6b54d92a8d0e261",
+      "bytes": 12668,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/atlas-export-20261126/xr1_overlay/mibot/utils/ef_align.py",
+      "sha256": "4ac1a0518b8ab469890e1612ed6da79d9a0ffba4fe62baa0e6b6e1c827dca39b",
+      "git_blob": "af1279bae94a687d1498761623465b1eb82e07b6",
+      "bytes": 2581,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/atlas-export-20261126/xr1_overlay/mibot/utils/piper_kin.py",
+      "sha256": "114240a599a787bf4c0b3597ed6b3516906fc989c5d867f3f520eefa331b1097",
+      "git_blob": "e07e09a7028dfe8d0bc2a2104f64bb2d02dcb7dc",
+      "bytes": 3044,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/atlas-export-20261126/xr1_overlay/mibot/utils/nero_kin.py",
+      "sha256": "1d85050e76b42915b1935cea043783433429e6fb352dc5665d0d68c105c922d7",
+      "git_blob": "ada3bee3b954c2f22e02c5d47487057de8c24a2f",
+      "bytes": 5077,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/atlas-export-20261126/xr1_overlay/mibot/utils/nero_steps.py",
+      "sha256": "f881aa083ecd105a35fb2cffb16e88fee86f4512b0b2d6a3ab053dbfb17c0f6a",
+      "git_blob": "4c4d0ab4f7d8b78f71d024dd6e6a869bdb3eb44c",
+      "bytes": 5459,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/atlas-export-20261126/xr1_overlay/mibot/utils/epoch_checkpoint.py",
+      "sha256": "522b86cbf7b3d98e240c9586038330ec0eaafa07fbd6ed379d8ce240f273c31d",
+      "git_blob": "5191db447d111007e9383f6890954ab861a07503",
+      "bytes": 1152,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/atlas-export-20261126/xr1_overlay/mibot/data/datasets/json_dataset.py",
+      "sha256": "c2621be74f3344bbdb8faec5f204665575ff3e21485470eaf619346cfe7e3a48",
+      "git_blob": "0c8c8dd6f93aec163250aecf4036e34a57aa40fe",
+      "bytes": 27191,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/atlas-export-20261126/xr1_overlay/mibot/server/deploy.py",
+      "sha256": "b92534ac7de0d86320c8f39bcafa506027e55aa2f784d40937fa0b379b53f5cb",
+      "git_blob": "09f618bcc2086b23a965cd25e6684935d87f56e8",
+      "bytes": 3262,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/atlas-export-20261126/xr1_overlay/mibot/server/runtime/server.py",
+      "sha256": "ea8f32c5ab2d07846c21bc71fa0dc3bf000874af34f4e89bf1a97a8989b40b6a",
+      "git_blob": "2e3e01ef218ddce4fda203dc9275c110cb0b3371",
+      "bytes": 4683,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/atlas-export-20261126/xr1_overlay/configs/config.yaml",
+      "sha256": "8952b16c35c5d1d88a7bbffa09d949784fe394413d4eaeaedaf9919d63d701f0",
+      "git_blob": "d2f810a38f68f26075002d0208d7364df2c28f54",
+      "bytes": 108,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/atlas-export-20261126/xr1_overlay/configs/data/nero3_piper_ee_sb_20261125.yaml",
+      "sha256": "0485cc5b4a25b28f26cd05838be0878b4b2d6944f03e13c7a9fd2cfcafddf211",
+      "git_blob": "90ec3ccf3dc087ef1f9ecba80436cf3d54bdd641",
+      "bytes": 17781,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/atlas-export-20261126/xr1_overlay/configs/data/nero3_ee_20261110.yaml",
+      "sha256": "dcdac8120639195f85e1d881847992b29531ee510e4fe91a266063b97ca1a647",
+      "git_blob": "449f4810750e767e7f6db8035723fd68d99c3432",
+      "bytes": 60846,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/atlas-export-20261126/xr1_overlay/configs/model/posttrain_nero_ee_sb_full.yaml",
+      "sha256": "617f445b9d8ef3f2e25f65b2be2a8417c8b0d600e1108ab11c05cc7b2bba3fa7",
+      "git_blob": "ae5d73a067c5f045ff8955e41a887ba9e6189ae5",
+      "bytes": 715,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/atlas-export-20261126/xr1_overlay/configs/model/posttrain_nero_ee_full.yaml",
+      "sha256": "bb49fc7bddabbd67411d8492bf8d1340416e776326666ef75358e031557b42b3",
+      "git_blob": "04934a50da785819b815decbd5f5141031c93a6a",
+      "bytes": 712,
+      "result": "matches-upload-and-main"
+    },
+    {
+      "path": "experiments/piper-nero-ee-mix/atlas-export-20261126/xr1_overlay/configs/trainer/deepspeed_npu_bf16_zero2.yaml",
+      "sha256": "6ebdf2a42f17ee01f61da0936701f1d38be2eff4db1c0810ee77687fd106c21a",
+      "git_blob": "a6e9b5b9ecbd6dd9b3f7f9553b6d9392e57b12fc",
+      "bytes": 927,
+      "result": "matches-upload-and-main"
+    }
+  ]
+}

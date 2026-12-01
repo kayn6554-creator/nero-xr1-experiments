@@ -179,7 +179,7 @@ freeze 清单：`atlas-export-20261126/atlas_new/venv_piper_ef_freeze.txt`。完
 - 每 Epoch optimizer steps = 6,082；
 - 3 Epoch = 18,246。
 
-旧 `atlas-export-20261126/atlas_new/xr1_overlay/scripts/plan_json_epochs.py` 只累加 JSON 的 `num_frames`，不执行 Dwell Filter，曾产生约 21,615 步的错误估计。**不要使用它作为当前训练步数依据。**
+旧 `atlas-export-20261126/xr1_overlay/scripts/plan_json_epochs.py` 只累加 JSON 的 `num_frames`，不执行 Dwell Filter，曾产生约 21,615 步的错误估计。**不要使用它作为当前训练步数依据。**
 
 伴随工程中的 `scripts/validation/plan_training_steps.py` 会调用 `mix_dataset_utils.py` 中的 Dwell Filter 计数逻辑；用户报告的真实 JsonDataset 扫描结果优先级更高。正式开训前若数据、world size、batch 或 accumulation 变化，重新扫描并与实际 DataLoader / DistributedSampler 日志核对。
 

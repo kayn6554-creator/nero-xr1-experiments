@@ -172,3 +172,8 @@ M6 的设计约束：
 ### 8.6 测试入口
 
 伴随工程在当前容器用 `PYTHONPATH=. pytest -q` 运行结果为 10 passed。裸 `pytest -q` 在部分环境下会因 `scripts` namespace package 导入路径失败；新增 `experiments/piper-nero-ee-mix/run_companion_tests.sh` 作为统一入口，不修改原始归档。
+
+
+## 2026-12-01 仓库复核补充
+
+见 [最新实际复核报告](REPO-AUDIT-2026-12-01.md)。107 原包文件与main逐项一致，前检缺失launcher改为失败。上述旧测试数量保留为历史记录，本轮执行结果单独列于新报告；没有新增远端实验结果。

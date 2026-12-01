@@ -106,9 +106,9 @@ if [[ -f "$ATLAS_LAUNCHER" ]]; then
   actual=$(sha256sum "$ATLAS_LAUNCHER" | awk '{print $1}')
   printf 'Atlas launcher SHA256=%s\n' "$actual"
   [[ "$actual" == "$EXPECTED_LAUNCHER_SHA256" ]] || fail "Atlas launcher hash differs from the 2026-11-26 exported script; inspect before use"
-  XR1_CHECK_ONLY=1 bash "$ATLAS_LAUNCHER"
+  XR1_CHECK_ONLY=1 XR1_ALLOW_TRAINING=0 bash "$ATLAS_LAUNCHER"
 else
-  echo "[WARN] Atlas launcher not found at $ATLAS_LAUNCHER; verify/copy the exact export before training."
+  fail "Atlas launcher not found at $ATLAS_LAUNCHER; provenance and launch plan cannot be checked"
 fi
 
 section "Read-only resource and process snapshot"
