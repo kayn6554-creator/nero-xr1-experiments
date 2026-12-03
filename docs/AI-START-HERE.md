@@ -41,7 +41,7 @@
 - 数据：2 份 NERO 索引 + 1 份 Piper V2 索引；真实 JsonDataset 扫描得到 486,500 个 Dwell Filter 后有效 anchor。
 - 训练计划：8 个 NPU 逻辑设备、每卡 batch 10、accumulation 1、3 Epoch，18,246 optimizer steps。
 - 样本验证：NERO 与 Piper 各一条真实 JSON、State/Action/Mask 和两路图像解码通过。
-- 阻塞：两次 Smoke 尝试 OOM；用户补充其中有单卡尝试。当时 `.15` / `.33` 的共享 NPU 被双机 vLLM 任务占用，但原始 OOM 日志未归档，不能把两次尝试说成完全相同的卡数/参数；正式训练尚未开始。
+- 当前：原混训跑完 18,246 步，已有 step18000 权重。项目负责人确认 113 部署完成。阶段加权版仍待 Atlas 资源。见 [12 月 3 日交接](AI-HANDOFF-2026-12-03-PIPER-EE-SB.md)。
 - 不要把此线误认为 M6，也不要将 M5 checkpoint 误作本线的初始化权重。本线当前模型配置从 XR1 基础预训练权重初始化。
 
 详见 `docs/research-lines/PIPER-NERO-EE-MIX.md`。
@@ -49,9 +49,9 @@
 
 ## 3. 建议的新对话工作顺序
 
-1. 阅读 `docs/AI-HANDOFF-2026-11-26.md`，先确认最新状态和阻塞。
+1. 按任务线读取最新交接。Piper 用 [12 月 3 日交接](AI-HANDOFF-2026-12-03-PIPER-EE-SB.md)，M6 用专项研究线和其历史交接。
 2. 如果处理 M6，阅读 `docs/research-lines/M6-RGBD.md`。
-3. 如果处理 Piper 混训，阅读 `docs/research-lines/PIPER-NERO-EE-MIX.md`，再查看 `experiments/piper-nero-ee-mix/`。
+3. 如果处理 Piper 混训，先读 [12 月 3 日交接](AI-HANDOFF-2026-12-03-PIPER-EE-SB.md)，再按其中链接进入 113 手册或训练设计。
 4. 根据具体任务检查 `code/` 下的正式 overlay；若版本不明，回到 `code/snapshots/` 或实验线的原始归档。
 5. 先做只读检查、代码审查和本地单元测试。Atlas、113 和真机操作必须按实时资源与权限重新确认。
 
@@ -87,7 +87,7 @@
 可以直接复制下面这段给一个全新 AI 对话：
 
 ```text
-你现在接手 NERO × XR-1 实验仓库。请先完整阅读 AGENTS.md、README.md、docs/AI-START-HERE.md、docs/AI-HANDOFF-2026-11-26.md，再阅读本轮任务对应的研究线文档。
+你现在接手 NERO × XR-1 实验仓库。请先完整阅读 AGENTS.md、README.md、docs/AI-START-HERE.md，再阅读本轮任务对应的最新交接和研究线文档。
 
 不要要求我重复项目背景。请严格区分 M6 RGB-D 与 Piper + NERO EE-SB 两条平行实验线；区分已在仓库验证、用户报告、历史快照、研究建议和未知事项。先检查仓库现有代码和文档，不要凭印象重写。
 
@@ -116,6 +116,6 @@ bash experiments/piper-nero-ee-mix/run_companion_tests.sh
 不要为了修复 pytest 导入路径而修改原始 `source-project-v0.2.0-preview/` 归档。
 
 
-## 2026-12-01 最新复核
+## 2026-12-01 历史复核
 
-继续工作前读 [实际复核报告](REPO-AUDIT-2026-12-01.md) 与逐文件证据清单。项目现场状态仍来自 2026-11-26 用户报告，未经本轮远端复测。两条实验线保持独立；本地维护授权不包含 Atlas 检查、训练或真机操作。
+[实际复核报告](REPO-AUDIT-2026-12-01.md)及逐文件清单用于核对原归档。Piper 现场状态以 [12 月 3 日交接](AI-HANDOFF-2026-12-03-PIPER-EE-SB.md)为准。

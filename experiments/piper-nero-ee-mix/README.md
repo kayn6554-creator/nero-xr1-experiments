@@ -7,6 +7,12 @@
 
 **权威关系：** 当前 Atlas 实际运行脚本、训练代码和配置以第一份 Atlas export 为版本追溯依据；伴随工程提供详细解释和工具，但不能把它的 launcher 当成 Atlas 线上脚本。
 
+## 当前运行入口
+
+- [原混训结果与证据](../../docs/AI-HANDOFF-2026-12-03-PIPER-EE-SB.md)
+- [step18000 到 113 的传输、恢复和验收](deploy-step18000/README.md)
+- [阶段加权新版训练分支](https://github.com/kayn6554-creator/nero-xr1-experiments/tree/experiment/piper-phase-supervision)
+
 ## 快速定位
 
 | 任务 | 文件 |

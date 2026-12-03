@@ -2,23 +2,25 @@
 
 NERO 七关节单臂上的 Xiaomi-Robotics-1（XR-1）下游适配、训练、部署与真实机器人实验档案。仓库保存项目自有改动、配置、补丁、代码快照、实验协议和 AI 交接材料；不包含完整实验室上游仓库、数据集、模型权重或运行环境。
 
-> **新 AI / 新同学请先读：** [`AGENTS.md`](AGENTS.md) → [`docs/AI-START-HERE.md`](docs/AI-START-HERE.md) → [`docs/AI-HANDOFF-2026-11-26.md`](docs/AI-HANDOFF-2026-11-26.md)。不要只根据旧 README 或历史实验记录判断当前状态。
+> **新 AI / 新同学请先读：** [`AGENTS.md`](AGENTS.md) → [`docs/AI-START-HERE.md`](docs/AI-START-HERE.md) → [Piper EE-SB 最新交接](docs/AI-HANDOFF-2026-12-03-PIPER-EE-SB.md)。
 
-## 当前项目状态（2026-11-26）
+## 当前项目状态（2026-12-03）
 
 既有主线已经迭代到 M5 Step Flag。现在有两条彼此独立的后续实验线：
 
 | 实验线 | 研究问题 | 当前状态 | 核心约束 |
 |---|---|---|---|
 | **M6 RGB-D** | 深度信息是否改善 NERO 的空间理解、接近和接触动作 | 设计与数据接入准备 | 以 M5 为基线，保持 `nero_joint_sb` / 30-step / Step Flag；只扩展 RGB-D |
-| **Piper + NERO EE-SB 混训** | Piper V2 数据能否增强 NERO 策略 | Atlas 环境、样本和步数预检完成；两次 Smoke 尝试 OOM（至少一次为单卡尝试），共享 NPU 当时被占用；尚未正式训练 | 独立 `nero_ee_sb` 动作/状态空间，NERO 是最终部署目标 |
+| **Piper + NERO EE-SB 混训** | Piper V2 数据能否增强 NERO 策略 | 原混训已跑完 18,246 步，可用权重为 step18000，113 部署完成由用户确认。阶段加权新版尚未开训 | 独立 `nero_ee_sb` 动作/状态空间，NERO 是最终部署目标 |
 
 **不要把两条线合并。** M6 第一阶段不混入 Piper；Piper 混训不等于 M6，也不从 M5 checkpoint 初始化。
 
 ## 最新交接与研究文档
 
 - [新 AI 接手指南](docs/AI-START-HERE.md)
-- [当前状态 / 已完成 / 阻塞 / 下一步](docs/AI-HANDOFF-2026-11-26.md)
+- [Piper EE-SB 训练结果与 113 部署交接](docs/AI-HANDOFF-2026-12-03-PIPER-EE-SB.md)
+- [113 传输、恢复服务和离线回放](experiments/piper-nero-ee-mix/deploy-step18000/README.md)
+- [2026-11-26 历史交接](docs/AI-HANDOFF-2026-11-26.md)
 - [M6：NERO RGB-D 研究与工程路线](docs/research-lines/M6-RGBD.md)
 - [Piper + NERO EE-SB 混训方案与训练前清单](docs/research-lines/PIPER-NERO-EE-MIX.md)
 - [三机 / Atlas 登录与资源安全](docs/infrastructure-access-20261126.md)
@@ -72,4 +74,4 @@ M0–M5 的模型差异、训练布局、部署细节和实验协议保留在 `d
 
 ## 2026-12-01 复核入口
 
-最新仓库/附件核对、证据等级与剩余阻塞见 [实际复核报告](docs/REPO-AUDIT-2026-12-01.md)。107 个原包文件与 main 指纹一致；尚未成功训练或部署的状态不变。
+[历史实际复核报告](docs/REPO-AUDIT-2026-12-01.md)记录了原包 107 个文件与当时 main 的核对结果。

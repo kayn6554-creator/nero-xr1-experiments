@@ -6,7 +6,7 @@ This repository is a long-running robotics experiment archive and working overla
 
 1. `README.md` — current repository map and active workstreams.
 2. `docs/AI-START-HERE.md` — onboarding path for a new AI session.
-3. `docs/AI-HANDOFF-2026-11-26.md` — authoritative status, known facts, blockers and next actions.
+3. For Piper, read `docs/AI-HANDOFF-2026-12-03-PIPER-EE-SB.md` for current status and evidence. For M6, read its research-line document and the dated historical handoff.
 4. The relevant workstream document:
    - M6 RGB-D: `docs/research-lines/M6-RGBD.md`
    - Piper + NERO EE mixed training: `docs/research-lines/PIPER-NERO-EE-MIX.md`
@@ -32,7 +32,7 @@ Do not treat an old conversation summary, historical README paragraph, source sn
 - It changes the training action/state representation to `nero_ee_sb`: a 60-dimensional container with 10 valid State dimensions and 9 valid Action dimensions.
 - Piper samples must mask NERO-only elbow and Step Flag supervision.
 - It currently starts from the base Xiaomi-Robotics-1-5B pretrained weights, not the M5 Epoch-3 checkpoint.
-- Atlas environment and real sample checks are complete; the attempted smoke runs were blocked by shared NPU contention. Formal training has **not** run.
+- The original training reached 18,246 steps. The latest located checkpoint is step 18,000. The project owner confirmed deployment to 113. Read the December 3 handoff for the available evidence and follow-up checks. The phase-weighted variant remains on its experiment branch.
 - Do not combine the Piper data mix with M6 RGB-D until both lines have been independently validated.
 
 ## Evidence labels
@@ -94,4 +94,4 @@ First search the repository, the exact source snapshots, and the dated handoff. 
 
 ## 2026-12-01 review update
 
-Read `docs/REPO-AUDIT-2026-12-01.md` after the dated handoff. Treat earlier local test counts as historical; the new report states current-session checks separately. Atlas access, training, service changes and robot actions require authorization beyond repository maintenance. Read-only preflight imports third-party libraries and is not a zero-overhead, guaranteed zero-cache-write operation.
+Read `docs/REPO-AUDIT-2026-12-01.md` for the historical archive integrity audit. Treat earlier local test counts as historical; the new report states current-session checks separately. Atlas access, training, service changes and robot actions require authorization beyond repository maintenance. Read-only preflight imports third-party libraries and is not a zero-overhead, guaranteed zero-cache-write operation.
