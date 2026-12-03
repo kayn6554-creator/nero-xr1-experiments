@@ -410,6 +410,22 @@ def execute_chunk(io: NeroIO, actions: np.ndarray, start: np.ndarray, args, fb: 
     return "ok"
 
 
+def check_step_controls(md, mode, use_step_prompt, step_file, variant):
+    layout = md.get("action_layout")
+    step_flag = md.get("step_flag") or {}
+    if variant == "Piper-EE-SB-18000" and layout != "nero_ee_sb":
+        raise ValueError("Piper-EE-SB-18000 需要 nero_ee_sb 模型服务，请检查隧道和端口")
+    if layout == "nero_ee_sb":
+        if not step_flag.get("enabled") or not step_flag.get("manual_step_confirmation"):
+            raise ValueError("EE-SB 服务必须启用 Step Flag 和人工步骤确认")
+        if use_step_prompt:
+            raise ValueError("原混训 EE-SB 使用整句任务指令，请关闭步骤文本")
+        if mode == "live" and not read_step(step_file):
+            raise ValueError("EE-SB 自动运行需要测试台写入有效的当前步骤文件")
+    elif step_flag.get("enabled") and (not use_step_prompt or not step_file):
+        raise ValueError("M5 必须启用 --step-prompt，并提供测试台 --step-file")
+
+
 def run(args):
     mode = args.mode
     prompt = args.prompt or load_task_prompt(args.task)
@@ -442,10 +458,11 @@ def run(args):
                              "服务端还不是 NERO 模型；只想测协议可以用 --mode dry --piper-compat")
         if md.get("action_semantics", "absolute_joint") != "absolute_joint" and not args.piper_compat:
             raise SystemExit(f"只支持绝对关节动作，服务报告 {md.get('action_semantics')}")
-        step_flag_meta = md.get("step_flag") or {}
-        if step_flag_meta.get("enabled") and (not args.step_prompt or not args.step_file):
+        try:
+            check_step_controls(md, mode, args.step_prompt, args.step_file, args.variant)
+        except ValueError as exc:
             policy.close()
-            raise SystemExit("M5 必须启用 --step-prompt，并提供测试台 --step-file")
+            raise SystemExit(str(exc)) from None
         if md.get("step_merge23") and not args.step_prompt:
             policy.close()
             raise SystemExit("M4/EF4 必须启用 --step-prompt，服务端才能执行 merge23 转换")
@@ -538,7 +555,7 @@ def run(args):
             problems = check_chunk(actions, state, args)
             log.info("第 %d 块  步骤 %s  推理 %.2f s  %s", chunk, step, latency, describe_chunk(actions, state))
             if step_boundary and step_boundary.get("detected"):
-                log.warning("M5 Step Flag: boundary frame=%d (1-based %d), trigger frame=%s, max=%.3f",
+                log.warning("Step Flag: boundary frame=%d (1-based %d), trigger frame=%s, max=%.3f",
                             boundary_index, boundary_index + 1, step_boundary.get("trigger_index"),
                             float(step_boundary.get("max_value", float("nan"))))
             records.append(dict(chunk=chunk, t=time.time(), latency=latency, sync_ms=sync_ms,
@@ -570,7 +587,7 @@ def run(args):
                     executed += 1
             else:
                 reason = "ok"
-                log.warning("M5 边界位于首帧：不下发动作，保持当前状态")
+                log.warning("步骤边界位于首帧：不下发动作，保持当前状态")
             t_stop = time.monotonic()
             if reason != "ok":
                 log.warning(reason)
@@ -579,7 +596,7 @@ def run(args):
                 write_status(run_dir, records[-1], stats, args)
                 next_step = wait_for_step_change(args.step_file, step, t_end)
                 if not next_step:
-                    end_reason = "M5 已到步骤边界，但等待人工确认超时，停止"
+                    end_reason = "已到步骤边界，但等待人工确认超时，停止"
                     log.error(end_reason)
                     break
                 records[-1]["step_flag_waiting"] = False
@@ -652,10 +669,10 @@ def read_step(path) -> int:
 
 
 def wait_for_step_change(path, previous_step: int, deadline: float) -> int:
-    """M5 only: wait until the existing test page advances the step file."""
+    """Wait until the existing test page advances the step file."""
     if not path:
         raise RuntimeError("M5 边界已触发，但没有 --step-file，无法等待人工确认")
-    log.warning("M5 检测到步骤边界：机械臂保持在本步末尾，等待网页「本步完成」按钮")
+    log.warning("检测到步骤边界：机械臂保持在本步末尾，等待网页「本步完成」按钮")
     while time.monotonic() < deadline:
         current = read_step(path)
         if current and current != int(previous_step):

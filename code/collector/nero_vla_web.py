@@ -169,6 +169,11 @@ trial = {"active": False}
 # ---------------------------------------------------------------- 11-07：模型预设、连接检查、交替顺序
 # 预设 = 一个模型在真机上该用的全部设置。变体名是预设名时，④ 的设置必须和预设一致才能开跑。
 PRESET_FILE = Path(HOME, "nero_vla_presets.json")
+PIPER_EE_SB_PRESET = {
+    "name": "Piper-EE-SB-18000", "host": "127.0.0.1", "port": 16716,
+    "step_prompt": False, "exec_steps": 10, "slow": 2.0, "gripper_mode": "absolute",
+    "note": "原混训 step18000 · 经 102 SSH 隧道 · 先空跑，边界人工确认",
+}
 DEFAULT_PRESETS = [
     {"name": "M0", "host": "172.16.11.115", "port": 6699, "step_prompt": False, "exec_steps": 30, "slow": 2,
      "gripper_mode": "delta", "note": "学长基线 epoch3（= 周六的 E0）"},
@@ -188,10 +193,12 @@ def load_presets():
     try:
         p = json.loads(PRESET_FILE.read_text(encoding="utf-8"))
         if isinstance(p, list) and p:
+            if not any(row.get("name") == PIPER_EE_SB_PRESET["name"] for row in p):
+                return [*p, PIPER_EE_SB_PRESET]
             return p
     except Exception:
         pass
-    return DEFAULT_PRESETS
+    return [*DEFAULT_PRESETS, PIPER_EE_SB_PRESET]
 
 
 def save_presets(body):
@@ -714,11 +721,13 @@ def handle_action(a: str, p: dict):
     elif a == "dry":
         n = num(p, "chunks", 1, 30, int)
         sp = bool(p.get("step_prompt"))
+        variant = re.sub(r"[^\w.+-]", "", str(p.get("variant", "")))[:24]
         if sp:
             write_step(1)   # dry 按第 1 步的指令推理
         ok, msg = start_job(f"空跑 dry × {n}（{host}:{port}，步骤文本{'开' if sp else '关'}）", EVO +
                             f"python -u ~/nero_vla_client.py --mode dry --server-host {host} --server-port {port} --task {task} "
-                            f"--max-chunks {n} --dry-interval-s 0.5{f' --step-file {STEP_FILE} --step-prompt' if sp else ''}")
+                            f"--max-chunks {n} --dry-interval-s 0.5 --variant {shlex.quote(variant or '-')} "
+                            f"{f'--step-file {STEP_FILE} --step-prompt' if sp else ''}")
     elif a == "replay":
         f = chunk_file(p["file"])
         k, n, s = num(p, "chunk", 0, 99, int), num(p, "steps", 1, 30, int), num(p, "slow", 1, 10)
@@ -1101,7 +1110,7 @@ body.mode-collect .t-only{display:none!important}body:not(.mode-collect) .c-only
  </section>
  <section class="card t-only"><h2>② 空跑 dry<span class="tag safe">不动手臂</span></h2>
   <p>连模型推理，只记录动作块不执行。手臂静止时模型常先“等” 2 秒，多采几块挑有动作的。</p>
-  <div class="row"><label>采</label><input id="dn" value="8"><label>块</label><button class="job pri" onclick="act('dry',{chunks:v('dn'),step_prompt:$('lStep').checked?1:0})">开始空跑</button></div>
+  <div class="row"><label>采</label><input id="dn" value="8"><label>块</label><button class="job pri" onclick="act('dry',{chunks:v('dn'),variant:v('lVar'),step_prompt:$('lStep').checked?1:0})">开始空跑</button></div>
   <p>用顶部的模型服务；④ 勾了步骤文本就按第 1 步的指令发。日志里每块会打印「指令：…」，确认带不带 Step k/4。</p>
  </section>
  <section class="card t-only wide"><h2>③ 查看动作块 · 手动执行<span class="tag">执行时手臂会动</span></h2>
@@ -1294,6 +1303,8 @@ function pingPaint(){const key=v('host')+':'+v('port'), r=PL?.pings?.[key], c=$(
  if(!r){c.className='chip';c.textContent='未检查';return}
  const age=Math.round((Date.now()/1000-r.t)/60), p=preset(v('lVar'));
  if(!r.ok){c.className='chip err';c.textContent=`连不上（${age} 分钟前）`;c.title=r.err||'';return}
+ if(p?.name==='Piper-EE-SB-18000'&&r.md?.action_layout!=='nero_ee_sb'){
+  c.className='chip err';c.textContent='连接的模型不是 EE-SB';c.title=JSON.stringify(r.md);return}
  const gm=(r.md&&r.md.gripper_mode)||'delta', want=p&&p.gripper_mode, bad=want&&want!==gm;
  c.className='chip '+(bad?'err':'ok');c.textContent=`${bad?'⚠ 夹爪模式 '+gm+'，'+p.name+' 应为 '+want:'连接正常 · 夹爪 '+gm} · ${age} 分钟前`;c.title=JSON.stringify(r.md)}
 async function ping(){await post('ping');setTimeout(loadPlan,2500);setTimeout(loadPlan,6000)}

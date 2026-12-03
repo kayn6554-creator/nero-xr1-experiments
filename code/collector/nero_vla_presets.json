@@ -78,5 +78,15 @@
   "slow": 2.0,
   "gripper_mode": "absolute",
   "note": "M3 + Step Flag，边界处等待人工确认"
+ },
+ {
+  "name": "Piper-EE-SB-18000",
+  "host": "127.0.0.1",
+  "port": 16716,
+  "step_prompt": false,
+  "exec_steps": 10,
+  "slow": 2.0,
+  "gripper_mode": "absolute",
+  "note": "原混训 step18000 · 经 102 SSH 隧道 · 先空跑，边界人工确认"
  }
 ]

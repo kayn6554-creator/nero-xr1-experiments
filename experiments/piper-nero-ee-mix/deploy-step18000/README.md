@@ -199,3 +199,101 @@ PY
 | Strict load key 不匹配或处理器加载失败 | 核对 `config.py` 是否来自同一 run、113 上的 XR1 源和处理器版本。捕获错误原文。 |
 | 握手可用、回放 IK 或夹爪检查失败 | 核对输入状态单位、训练统计和 IK 诊断。保留现场限制及错误结果。 |
 | 探测超时或连接拒绝 | 在 113 用 `ss` 确认实际端口和绑定，查看对应的 `serve.log`。 |
+
+## 5. 113 服务运维
+
+以下命令在 **113** 执行。步骤只针对 step18000 的独立服务。
+
+### 查看 GPU 和端口
+
+```bash
+nvidia-smi --query-gpu=index,name,pci.bus_id,memory.used,memory.free --format=csv
+nvidia-smi
+ss -ltn 'sport = :6716'
+tmux list-panes -t '=nero-ee-sb-18000' -F '#{pane_id} #{pane_current_path} #{pane_current_command}'
+```
+
+看 `nvidia-smi` 底部 Processes 表。选择无计算进程、空闲显存足够且已分配给本任务的卡。利用率 0% 的卡仍可能有常驻模型。使用 `CUDA_DEVICE_ORDER=PCI_BUS_ID` 让 CUDA 的物理设备选择与这组机器按 PCI 排列的列表一致。只映射一张物理卡后，进程内使用 `cuda:0`。
+
+### 停止和重新部署
+
+先在测试台结束本模型的测试任务。确认 tmux pane 正在跑 step18000 的服务后：
+
+```bash
+tmux attach -t '=nero-ee-sb-18000'
+```
+
+在该 pane 里按 **Ctrl+C** 停服务，等待提示符返回，再运行 `ss -ltn 'sport = :6716'`。仅表头表示端口已释放。若只想离开终端并让服务继续，使用 **Ctrl+B** 后按 **D**。
+
+使用原部署包根目录即可重复部署同一 checkpoint。每次启动会重查 SHA256 并创建新的独立运行目录。下面以已获分配的 GPU 3 为例：
+
+```bash
+CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=3 \
+  bash experiments/piper-nero-ee-mix/deploy-step18000/run_113.sh
+```
+
+端口监听后按第 4 节重新握手和 Dry 验证。若需部署另外一份权重，先对照其 checkpoint 结构、训练布局和适配器，再使用对应的模型入口。这个脚本以原混训的 `epoch2-step18000.ckpt` 为固定文件名。其他已有模型可先用端口找到 PID，再读取 `ps -p PID -o pid,user,args` 查实际命令及所属 tmux。
+
+## 6. 接入 102 测试网页
+
+113 的 `127.0.0.1:6716` 通过 SSH 转发到 **102 的 `127.0.0.1:16716`**。打开 102 专用 tmux：
+
+```bash
+tmux new-session -A -s nero-ee-sb-tunnel
+```
+
+在此会话运行：
+
+```bash
+ssh -N -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=3 \
+  -L 127.0.0.1:16716:127.0.0.1:6716 hep@172.16.11.113
+```
+
+密码由 SSH 提示输入。连成功后命令会保持运行。Ctrl+B 后按 D 离开。若转发报错，先核对 102 到 113 的 SSH 连通性、102 的 16716 是否已占用，以及 113 的 6716 是否真的在监听。
+
+### 更新 102 的两份程序
+
+获取 GitHub 上引入测试台预设的提交补丁（提交页 URL 加 `.patch`），文件名保存为 `nero-ee-sb-102.patch`，传到 `/home/panhe/`。从同一版克隆仓库也可用 `git show <commit> > nero-ee-sb-102.patch`。用户预设从现有 JSON 读取，网页会自动补上新模型行，可以保留 102 现场其他预设。
+
+在 102 执行。先复制、检查、编译，成功后才替换。补丁无法匹配时保留现有脚本和错误输出，核对 102 本地改动。
+
+```bash
+(
+  set -euo pipefail
+  cd /home/panhe
+  backup=$(mktemp -d /home/panhe/nero-web-backup-XXXXXX)
+  stage=$(mktemp -d /home/panhe/nero-web-stage-XXXXXX)
+  cp -p nero_vla_web.py nero_vla_client.py "$backup/"
+  mkdir -p "$stage/code/collector"
+  cp -p "$backup/"*.py "$stage/code/collector/"
+  cd "$stage"
+  patch=/home/panhe/nero-ee-sb-102.patch
+  git apply --check --include=code/collector/nero_vla_web.py --include=code/collector/nero_vla_client.py "$patch"
+  git apply --include=code/collector/nero_vla_web.py --include=code/collector/nero_vla_client.py "$patch"
+  cd code/collector
+  /usr/bin/python3 -m py_compile nero_vla_web.py nero_vla_client.py
+  grep -q 'PIPER_EE_SB_PRESET' nero_vla_web.py
+  grep -q 'def check_step_controls' nero_vla_client.py
+  mv -f nero_vla_client.py nero_vla_web.py /home/panhe/
+  printf '原脚本备份：%s\n' "$backup"
+)
+```
+
+### 重启测试网页与首轮测试
+
+确认测试台当前没有进行中的任务。用以下命令找 8767 及其 pane：
+
+```bash
+ss -ltnp 'sport = :8767'
+tmux list-panes -a -F '#{session_name}:#{window_index}.#{pane_index} #{pane_id} #{pane_current_command} #{pane_title}'
+```
+
+进入已确认运行 `nero_vla_web.py` 的 pane，按 Ctrl+C，然后在同一个 pane 启动：
+
+```bash
+/usr/bin/python3 -u /home/panhe/nero_vla_web.py
+```
+
+只重启 8767 网页，8766 报告服务保留。刷新网页 → **测试** → 选择 **Piper-EE-SB-18000** → **检查连接**，确认 EE-SB 布局。选已训练的原任务，例如称重或水温，执行 **空跑 dry** 1 块。空跑只读两路 RGB 和当前机械臂状态，记录模型响应且不下发动作。
+
+预设关闭「步骤文本」，沿用训练的整句任务指令。Step Flag 依然由服务预测。受控 Live 时，客户端要求网页写入有效步骤文件，执行到步骤边界后保持并等「本步完成」，再发下一次推理。先确认 Dry 的请求、IK 返回和动作检查均通过，再安排首轮 Live。预设每块最多执行 10 步、放慢 2 倍。
