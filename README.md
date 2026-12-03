@@ -19,6 +19,7 @@ NERO 七关节单臂上的 Xiaomi-Robotics-1（XR-1）下游适配、训练、�
 
 - [新 AI 接手指南](docs/AI-START-HERE.md)
 - [Piper EE-SB 训练结果与 113 部署交接](docs/AI-HANDOFF-2026-12-03-PIPER-EE-SB.md)
+- [NERO 遥操作失败数据归档与训练接入交接](docs/AI-HANDOFF-2026-12-03-NERO-FAILURE-DATA.md)
 - [113 传输、恢复服务和离线回放](experiments/piper-nero-ee-mix/deploy-step18000/README.md)
 - [2026-11-26 历史交接](docs/AI-HANDOFF-2026-11-26.md)
 - [M6：NERO RGB-D 研究与工程路线](docs/research-lines/M6-RGBD.md)
