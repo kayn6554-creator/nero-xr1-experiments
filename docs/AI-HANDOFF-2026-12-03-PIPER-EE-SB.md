@@ -13,6 +13,8 @@
 | 102 客户端及真机效果 | 本次没有 102 Dry 或 Live 记录，也没有 NERO-only 对照结果。 | 下一步先补回放证据，再用当前客户端 Dry 验证。部署记录不能用于推断成功率、迁移效果或真机可执行性。 |
 | 新版阶段加权混训 | 实现和训练手册已发布在单独的 [阶段监督分支](https://github.com/kayn6554-creator/nero-xr1-experiments/tree/experiment/piper-phase-supervision)。负责人报告 Atlas 尚未腾出资源，新版未开训。 | 113 上的 step18000 是原混训基线。新版后续获分配设备后单独开跑。 |
 
+后续一次 Windows 上传的终端输出显示，旧的目录级递归复制从本机驱动器根目录读取了无关文件。新版手册将 Windows 传输改成三个明确文件，并在发起上传前检查权重字节数。现场复查先确认 113 的目标目录和 SHA256。已误传的额外路径需要现场确认。
+
 ## 2. 主要产物与入口
 
 - [113 操作手册](../experiments/piper-nero-ee-mix/deploy-step18000/README.md) 包含从已有 checkpoint 重建 ZIP、双向传输、校验、起服务、握手、录制观测回放和故障定位命令。

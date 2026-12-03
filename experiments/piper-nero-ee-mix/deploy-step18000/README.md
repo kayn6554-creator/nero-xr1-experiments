@@ -55,31 +55,66 @@ git archive --format=zip --prefix=nero-piper-step18000-113/ \
 
 Windows 能分别访问 Atlas SSH 和 113 时，可以做双跳。先配置实验室分配的 **Windows 能登录的 Atlas SSH 入口**。登录后可用 `hostname` 和 `SSH_CONNECTION` 区分端口映射到 Atlas 本身还是另一台跳板机。若入口落在跳板机，请先划清机器角色并使用由实验室确认的有效路径；可在获授权的中转机器复制上述同结构的目录。历史入口条件见 [访问手册](../../../docs/infrastructure-access-20261126.md#2-atlas-主机登录)。
 
-在 Windows PowerShell 执行。输入分配的 Atlas SSH 入口地址和端口。Windows 和 113 都要有容纳这一份约 11 GB 权重的空间。同一个终端继续执行后续命令。
+在 Windows PowerShell 输入分配的 Atlas SSH 入口地址和端口。Windows 和 113 都要有容纳约 11 GB 权重的空间。以下命令只传指定文件。若三个文件已经从 Atlas 下载到桌面目录，直接从「上传到 113」开始。
+
+### 从 Atlas 下载到 Windows
 
 ```powershell
 $AtlasEntry = Read-Host "Atlas SSH 入口地址"
 $AtlasPort = Read-Host "Atlas SSH 入口端口"
-$Server = Read-Host "113 SSH 用户与主机"
-$Local = Join-Path $env:USERPROFILE "Desktop\nero-step18000-transfer"
 $Name = "nero-piper-ee-sb-step18000"
-$Zip = "nero-piper-step18000-113.zip"
+$Shard = "epoch2-step18000.ckpt/checkpoint/mp_rank_00_model_states.pt"
+$ModelRoot = Join-Path $env:USERPROFILE "Desktop\nero-step18000-transfer\$Name"
+$AtlasModel = "root@${AtlasEntry}:/tmp/nero-step18000-relay/$Name"
 
-New-Item -ItemType Directory -Force $Local | Out-Null
-ssh $Server "mkdir -p /data/hep/panhe/models && df -h /data/hep/panhe/models"
-if ($LASTEXITCODE -ne 0) { throw "无法检查 113 目标目录" }
-scp -P $AtlasPort -r "root@${AtlasEntry}:/tmp/nero-step18000-relay/$Name" "$Local"
-if ($LASTEXITCODE -ne 0) { throw "模型下载失败" }
-scp -r "$Local\$Name" "${Server}:/data/hep/panhe/models/"
-if ($LASTEXITCODE -ne 0) { throw "模型上传失败" }
-ssh $Server "cd /data/hep/panhe/models/$Name && sha256sum -c SHA256SUMS"
+New-Item -ItemType Directory -Force (Join-Path $ModelRoot "epoch2-step18000.ckpt\checkpoint") | Out-Null
+foreach ($File in @("config.py", "SHA256SUMS", $Shard)) {
+    $Target = Join-Path $ModelRoot $File
+    scp -P $AtlasPort "$AtlasModel/$File" "$Target"
+    if ($LASTEXITCODE -ne 0) { throw "下载失败：$File" }
+}
+```
+
+### 上传到 113
+
+整段可以在新 PowerShell 窗口执行。它重新定义路径，检查三个来源都是文件、权重字节数吻合，再传输。若出现回收站或其他无关文件名，立即按 Ctrl+C。用 113 上的只读列表定位可能已经写入的额外目录，清理前先核对目录归属和内容。
+
+```powershell
+$Server = Read-Host "113 SSH 用户与主机"
+$Name = "nero-piper-ee-sb-step18000"
+$ModelRoot = Join-Path $env:USERPROFILE "Desktop\nero-step18000-transfer\$Name"
+$Shard = "epoch2-step18000.ckpt/checkpoint/mp_rank_00_model_states.pt"
+$Dest = "/data/hep/panhe/models/$Name"
+
+foreach ($File in @("config.py", "SHA256SUMS", $Shard)) {
+    $Source = Join-Path $ModelRoot $File
+    if (-not (Test-Path -LiteralPath $Source -PathType Leaf)) { throw "找不到文件：$Source" }
+}
+if ((Get-Item -LiteralPath (Join-Path $ModelRoot $Shard)).Length -ne 11004891453) {
+    throw "权重大小与 Atlas 记录不一致"
+}
+
+ssh $Server "mkdir -p '$Dest/epoch2-step18000.ckpt/checkpoint' && df -h '$Dest'"
+if ($LASTEXITCODE -ne 0) { throw "113 目标目录检查失败" }
+Push-Location -LiteralPath $ModelRoot
+try {
+    scp .\config.py .\SHA256SUMS "${Server}:$Dest/"
+    if ($LASTEXITCODE -ne 0) { throw "配置或校验清单上传失败" }
+    scp .\epoch2-step18000.ckpt\checkpoint\mp_rank_00_model_states.pt "${Server}:$Dest/$Shard"
+    if ($LASTEXITCODE -ne 0) { throw "权重上传失败" }
+} finally {
+    Pop-Location
+}
+ssh $Server "cd '$Dest' && sha256sum -c SHA256SUMS"
 if ($LASTEXITCODE -ne 0) { throw "113 模型校验失败" }
 ```
 
-把第一步生成的 ZIP 放到 Windows 的 `$Local` 目录，再单独传：
+把第一步生成的 ZIP 放到桌面上的 `nero-step18000-transfer` 目录，再单独传：
 
 ```powershell
-scp "$Local\$Zip" "${Server}:/data/hep/panhe/"
+$Zip = Join-Path $env:USERPROFILE "Desktop\nero-step18000-transfer\nero-piper-step18000-113.zip"
+if (-not (Test-Path -LiteralPath $Zip -PathType Leaf)) { throw "找不到部署 ZIP：$Zip" }
+scp "$Zip" "${Server}:/data/hep/panhe/"
 if ($LASTEXITCODE -ne 0) { throw "ZIP 上传失败" }
 ```
 
