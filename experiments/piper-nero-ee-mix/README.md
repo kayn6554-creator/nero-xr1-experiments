@@ -7,6 +7,10 @@
 
 **权威关系：** 当前 Atlas 实际运行脚本、训练代码和配置以第一份 Atlas export 为版本追溯依据；伴随工程提供详细解释和工具，但不能把它的 launcher 当成 Atlas 线上脚本。
 
+## 阶段与通道监督实验
+
+实验入口、两段 SCP、tmux 命令和接手说明见 [Atlas 上传与训练手册](phase-supervision/ATLAS-HANDOFF.md)。该入口在 Atlas 的独立运行目录内生成新版 XR1 代码，原始混训导出继续作为基线。
+
 ## 快速定位
 
 | 任务 | 文件 |
