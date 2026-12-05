@@ -413,6 +413,16 @@ def execute_chunk(io: NeroIO, actions: np.ndarray, start: np.ndarray, args, fb: 
 def check_step_controls(md, mode, use_step_prompt, step_file, variant):
     layout = md.get("action_layout")
     step_flag = md.get("step_flag") or {}
+    if variant == "M5-P21-Prefix" and (
+        layout != "nero_joint_sb"
+        or md.get("action_dim") != STATE_DIM
+        or md.get("action_horizon") != 30
+        or md.get("gripper_mode") != "absolute"
+        or not isinstance(step_flag, dict)
+        or step_flag.get("enabled") is not True
+        or step_flag.get("manual_step_confirmation") is not True
+    ):
+        raise ValueError("M5-P21-Prefix 需要 30×8 的 nero_joint_sb、绝对夹爪、Step Flag 和人工步骤确认")
     if variant == "Piper-EE-SB-18000" and layout != "nero_ee_sb":
         raise ValueError("Piper-EE-SB-18000 需要 nero_ee_sb 模型服务，请检查隧道和端口")
     if layout == "nero_ee_sb":

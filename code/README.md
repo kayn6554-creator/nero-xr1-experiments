@@ -61,7 +61,7 @@ M5 代码已部署不等于真实机械臂边界检测通过；首次 Live 前�
 - [模型演进与工作机理](../docs/model-evolution-and-mechanisms.md)：M0/M1/M2/M2b/M2A/M3/EF/M4/EF4/M5 的训练改动和推理机制。
 - [VLA 采集与测试台使用手册](../docs/vla-web-usage-manual.md)：恢复现场、网页参数、Check/Dry/Live、M5 人工确认。
 
-当前 `code/collector/nero_vla_web.py` 与 `nero_vla_client.py` 仍是仓库 11-13 源码快照；11-16 clean patch 的完整最终文件没有在仓库内，因此手册已明确版本同步限制。不要将旧源码快照误当成线上最终版本。
+`code/collector/` 是工作副本，含 M5 Step Flag、Piper EE-SB step18000 和 M5-P21-Prefix 预设。历史快照保存在 `code/snapshots/`。102 线上版本以实际进程、`/api/plan` 的 `web_source_sha256` 和有效预设核对，见 [采集台交接](../docs/AI-HANDOFF-2026-12-05-M5-P21-PREFIX.md)。
 
 
 ## 2026-11-26 Piper EE-SB working overlay

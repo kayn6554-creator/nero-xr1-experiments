@@ -14,6 +14,7 @@ Windows：ssh -L 8767:127.0.0.1:8767 panhe@192.168.1.102，浏览器打开 http:
 每个按钮都在干净环境里启动对应命令（evo-rl 的命令先 source ~/env_evo.sh，系统 Python 的命令 source ROS + agx_arm_ws），
 同一时间只跑一个任务；急停、关锁、停止随时可按。
 """
+import hashlib
 import json
 import os
 import re
@@ -34,6 +35,7 @@ from urllib.parse import parse_qs, urlparse
 import numpy as np
 
 HOME = str(Path.home())
+WEB_SOURCE_SHA256 = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
 RUNS = os.environ.get("NERO_VLA_RUNS", "/data/panhe/vla_runs")
 EVALS = os.environ.get("NERO_VLA_EVAL_DIR", "/data/panhe/vla_eval")   # 人工评测记录：<任务>.jsonl，一行一次运行
 DATA = os.environ.get("NERO_DATA_ROOT", "/data/panhe/lerobot_data")
@@ -174,6 +176,12 @@ PIPER_EE_SB_PRESET = {
     "step_prompt": False, "exec_steps": 10, "slow": 2.0, "gripper_mode": "absolute",
     "note": "原混训 step18000 · 经 102 SSH 隧道 · 先空跑，边界人工确认",
 }
+PHASE21_PREFIX_PRESET = {
+    "name": "M5-P21-Prefix", "host": "172.16.11.113", "port": 6717,
+    "step_prompt": True, "exec_steps": 10, "slow": 2.0, "gripper_mode": "absolute",
+    "note": "M5 Phase 2.1 prefix · step1000 · 先检查连接，再空跑",
+}
+CURRENT_PRESETS = (PHASE21_PREFIX_PRESET, PIPER_EE_SB_PRESET)
 DEFAULT_PRESETS = [
     {"name": "M0", "host": "172.16.11.115", "port": 6699, "step_prompt": False, "exec_steps": 30, "slow": 2,
      "gripper_mode": "delta", "note": "学长基线 epoch3（= 周六的 E0）"},
@@ -191,14 +199,15 @@ pings = {}   # "host:port" -> {t, ok, md / err}
 
 def load_presets():
     try:
-        p = json.loads(PRESET_FILE.read_text(encoding="utf-8"))
-        if isinstance(p, list) and p:
-            if not any(row.get("name") == PIPER_EE_SB_PRESET["name"] for row in p):
-                return [*p, PIPER_EE_SB_PRESET]
-            return p
-    except Exception:
-        pass
-    return [*DEFAULT_PRESETS, PIPER_EE_SB_PRESET]
+        saved = json.loads(PRESET_FILE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        saved = None
+    if not isinstance(saved, list) or not saved or not all(
+        isinstance(row, dict) and isinstance(row.get("name"), str) for row in saved
+    ):
+        saved = DEFAULT_PRESETS
+    names = {row["name"] for row in saved}
+    return [*saved, *(row for row in CURRENT_PRESETS if row["name"] not in names)]
 
 
 def save_presets(body):
@@ -954,7 +963,8 @@ class H(BaseHTTPRequestHandler):
             elif u.path == "/api/trial":
                 self._send(200, {**trial_state(), "fail_kinds": FAIL_KINDS, "fail_common": FAIL_COMMON})
             elif u.path == "/api/plan":
-                self._send(200, {"presets": load_presets(), "pings": pings, "plan": plan_state(), "eval_dir": EVALS})
+                self._send(200, {"presets": load_presets(), "pings": pings, "plan": plan_state(),
+                                 "eval_dir": EVALS, "web_source_sha256": WEB_SOURCE_SHA256})
             elif u.path == "/api/tasks":
                 allt = load_all_tasks()
                 self._send(200, {"tasks": TASKS, "report_url": REPORT, "fail_bases": fail_bases(),
@@ -1305,6 +1315,10 @@ function pingPaint(){const key=v('host')+':'+v('port'), r=PL?.pings?.[key], c=$(
  if(!r.ok){c.className='chip err';c.textContent=`连不上（${age} 分钟前）`;c.title=r.err||'';return}
  if(p?.name==='Piper-EE-SB-18000'&&r.md?.action_layout!=='nero_ee_sb'){
   c.className='chip err';c.textContent='连接的模型不是 EE-SB';c.title=JSON.stringify(r.md);return}
+ if(p?.name==='M5-P21-Prefix'&&(
+   r.md?.action_layout!=='nero_joint_sb'||r.md?.action_dim!==8||r.md?.action_horizon!==30||
+   r.md?.gripper_mode!=='absolute'||r.md?.step_flag?.enabled!==true||r.md?.step_flag?.manual_step_confirmation!==true)){
+  c.className='chip err';c.textContent='Phase 2.1 模型接口不匹配';c.title=JSON.stringify(r.md);return}
  const gm=(r.md&&r.md.gripper_mode)||'delta', want=p&&p.gripper_mode, bad=want&&want!==gm;
  c.className='chip '+(bad?'err':'ok');c.textContent=`${bad?'⚠ 夹爪模式 '+gm+'，'+p.name+' 应为 '+want:'连接正常 · 夹爪 '+gm} · ${age} 分钟前`;c.title=JSON.stringify(r.md)}
 async function ping(){await post('ping');setTimeout(loadPlan,2500);setTimeout(loadPlan,6000)}

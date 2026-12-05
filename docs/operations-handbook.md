@@ -284,7 +284,7 @@ CUDA_VISIBLE_DEVICES=<已分配GPU号> .venv/bin/python -u scripts/panhe/serve_f
 
 服务加载器会拼接 `<model>/<checkpoint>/checkpoint/mp_rank_00_model_states.pt`，因此 `--checkpoint` 必须是 checkpoint 目录名，不能传单个权重文件路径。模板中 checkpoint/processor 必须按真实文件确认，当前包未包含实际服务启动命令，因此此模板不是已验证的现场启动记录。`CUDA_VISIBLE_DEVICES` 选物理卡后，进程内部通常使用 cuda:0。
 
-**不得用该模板直接启动当前 M5：服务尚不支持 nero_joint_sb。** M4/EF4 同样需要核对步骤文本转换支持，不能仅在预设里新增名字就部署完成。
+上面的通用启动模板源自 11 月 13 日快照。较新的 M5 Step Flag 服务提供 `nero_joint_sb`，M4/EF4 使用步骤文本合并。M5-P21-Prefix 的合并与启动请使用 [6717 专项手册](https://github.com/kayn6554-creator/nero-xr1-feedback-posttraining/blob/main/docs/OPERATIONS.md#phase-21-prefix-部署到-6717)，然后核对实际服务 metadata。
 
 ## 9. 客户端、网页与评测
 
@@ -297,14 +297,15 @@ CUDA_VISIBLE_DEVICES=<已分配GPU号> .venv/bin/python -u scripts/panhe/serve_f
 默认本机 8767；远程访问可在本地建立隧道：
 
 ```bash
-ssh -L 8767:127.0.0.1:8767 panhe@<采集机地址>
+read -r -p '102 采集机地址: ' COLLECT_HOST
+ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:8767:127.0.0.1:8767 "panhe@$COLLECT_HOST"
 ```
 
-浏览器访问 `http://127.0.0.1:8767`。若已存在网页进程，不要重复启动占同一端口，也不要贸然停止当前采集。
+浏览器访问 `http://127.0.0.1:8767`。若已存在网页进程，不要重复启动占同一端口，也不要贸然停止当前采集。查看 [最新网页版本与 M5-P21-Prefix 预设](AI-HANDOFF-2026-12-05-M5-P21-PREFIX.md)，先核对实际进程和 `/api/plan`。
 
 先检查服务连接，然后只做 check / dry，检查相机新鲜度、同步差、状态、动作布局和 prompt_used。确认动作/夹爪检查通过后，现场操作者按已有真机流程运行。dry 读取设备但不执行预测动作；不要将 check/dry 与 live 混淆。
 
-当前客户端每块记录 state/actions、步骤、指令、延迟及相机信息；保存 summary.json、chunks.npz、feedback.npz 和图像。网页评测保存任务 jsonl，并支持逐步成功/失败和备注。M5 新边界字段目前不会被这些脚本保存或展示。
+当前客户端每块记录 state/actions、步骤、指令、延迟及相机信息；保存 summary.json、chunks.npz、feedback.npz 和图像。网页评测保存任务 jsonl，并支持逐步成功/失败和备注。当前工作版保存 M5 Step Flag、边界索引和人工确认记录，测试台会显示边界状态。线上部署版本以实际核验为准。
 
 评测记录应包含：模型及 checkpoint、任务/物品/场景、水位/摆放、执行步数、slow、步骤提示、失败步与失败类型。采用同一时段交替顺序，条件成功率的分母是实际走到该步的次数。原始 runs、eval、服务日志与训练配置保持关联，不要只保留截图或成功率。
 

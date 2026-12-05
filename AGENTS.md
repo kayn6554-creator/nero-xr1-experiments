@@ -6,7 +6,7 @@ This repository is a long-running robotics experiment archive and working overla
 
 1. `README.md` — current repository map and active workstreams.
 2. `docs/AI-START-HERE.md` — onboarding path for a new AI session.
-3. For Piper, read `docs/AI-HANDOFF-2026-12-03-PIPER-EE-SB.md` for current status and evidence. For M6, read its research-line document and the dated historical handoff.
+3. For M5 Phase 2.1 or collector Web version checks, read `docs/AI-HANDOFF-2026-12-05-M5-P21-PREFIX.md`. For Piper, read `docs/AI-HANDOFF-2026-12-03-PIPER-EE-SB.md` for current status and evidence. For M6, read its research-line document and the dated historical handoff.
 4. The relevant workstream document:
    - M6 RGB-D: `docs/research-lines/M6-RGBD.md`
    - Piper + NERO EE mixed training: `docs/research-lines/PIPER-NERO-EE-MIX.md`

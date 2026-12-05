@@ -2,22 +2,24 @@
 
 NERO 七关节单臂上的 Xiaomi-Robotics-1（XR-1）下游适配、训练、部署与真实机器人实验档案。仓库保存项目自有改动、配置、补丁、代码快照、实验协议和 AI 交接材料；不包含完整实验室上游仓库、数据集、模型权重或运行环境。
 
-> **新 AI / 新同学请先读：** [`AGENTS.md`](AGENTS.md) → [`docs/AI-START-HERE.md`](docs/AI-START-HERE.md) → [Piper EE-SB 最新交接](docs/AI-HANDOFF-2026-12-03-PIPER-EE-SB.md)。
+> **新 AI / 新同学请先读：** [`AGENTS.md`](AGENTS.md) → [`docs/AI-START-HERE.md`](docs/AI-START-HERE.md) → 按任务选择 [M5-P21-Prefix](docs/AI-HANDOFF-2026-12-05-M5-P21-PREFIX.md) 或 [Piper EE-SB](docs/AI-HANDOFF-2026-12-03-PIPER-EE-SB.md) 交接。
 
-## 当前项目状态（2026-12-03）
+## 当前项目状态（2026-12-05）
 
-既有主线已经迭代到 M5 Step Flag。现在有两条彼此独立的后续实验线：
+既有主线已经迭代到 M5 Step Flag。下表列出三条各自独立的后续实验线。
 
 | 实验线 | 研究问题 | 当前状态 | 核心约束 |
 |---|---|---|---|
+| **M5 Phase 2.1 prefix** | 失败遥操作中已成功完成的前几步能否改善 NERO 策略 | 113 正式训练已完成 1,000 步。6717 预设已纳入仓库，线上部署等待实机核验 | 从 M5 Phase 1 合并权重继续，以 RGB、七关节与夹爪运行，保留 Step Flag |
 | **M6 RGB-D** | 深度信息是否改善 NERO 的空间理解、接近和接触动作 | 设计与数据接入准备 | 以 M5 为基线，保持 `nero_joint_sb` / 30-step / Step Flag；只扩展 RGB-D |
 | **Piper + NERO EE-SB 混训** | Piper V2 数据能否增强 NERO 策略 | 原混训已跑完 18,246 步，可用权重为 step18000，113 部署完成由用户确认。阶段加权新版尚未开训 | 独立 `nero_ee_sb` 动作/状态空间，NERO 是最终部署目标 |
 
-**不要把两条线合并。** M6 第一阶段不混入 Piper；Piper 混训不等于 M6，也不从 M5 checkpoint 初始化。
+M6 第一阶段只验证 RGB-D。Piper 混训采用 XR-1 预训练权重和独立的 EE-SB 契约。M5-P21-Prefix 的训练设计和代码由 [后训练仓库](https://github.com/kayn6554-creator/nero-xr1-feedback-posttraining) 维护。
 
 ## 最新交接与研究文档
 
 - [新 AI 接手指南](docs/AI-START-HERE.md)
+- [M5-P21-Prefix 与 102 采集台版本核对](docs/AI-HANDOFF-2026-12-05-M5-P21-PREFIX.md)
 - [Piper EE-SB 训练结果与 113 部署交接](docs/AI-HANDOFF-2026-12-03-PIPER-EE-SB.md)
 - [NERO 遥操作失败数据归档与训练接入交接](docs/AI-HANDOFF-2026-12-03-NERO-FAILURE-DATA.md)
 - [113 传输、恢复服务和离线回放](experiments/piper-nero-ee-mix/deploy-step18000/README.md)

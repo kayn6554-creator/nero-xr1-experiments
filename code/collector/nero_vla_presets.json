@@ -80,6 +80,16 @@
   "note": "M3 + Step Flag，边界处等待人工确认"
  },
  {
+  "name": "M5-P21-Prefix",
+  "host": "172.16.11.113",
+  "port": 6717,
+  "step_prompt": true,
+  "exec_steps": 10,
+  "slow": 2.0,
+  "gripper_mode": "absolute",
+  "note": "M5 Phase 2.1 prefix · step1000 · 先检查连接，再空跑"
+ },
+ {
   "name": "Piper-EE-SB-18000",
   "host": "127.0.0.1",
   "port": 16716,

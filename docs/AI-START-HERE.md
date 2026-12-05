@@ -16,7 +16,9 @@
 
 `.15` 与 `.33` 是不同主机，不能把两者路径、进程或资源状态视为同一台机器。登录入口和历史隧道见 `docs/infrastructure-access-20261126.md`。
 
-## 2. 当前最重要的两个实验方向
+## 2. 当前实验方向
+
+接手 M5 的新后训练模型时，先读 [M5-P21-Prefix 与 102 网页交接](AI-HANDOFF-2026-12-05-M5-P21-PREFIX.md)。它从 Phase 1 合并权重继续训练，加入遥操作失败记录中的成功前缀。113 已跑完 1,000 步，目标端口 6717，活跃进程和网页版本需现场核对。训练实现与由来在 [后训练仓库](https://github.com/kayn6554-creator/nero-xr1-feedback-posttraining)。
 
 <details>
 <summary>实验线 A：M6 — NERO RGB-D（M5 的感知扩展）</summary>
@@ -49,7 +51,7 @@
 
 ## 3. 建议的新对话工作顺序
 
-1. 按任务线读取最新交接。Piper 用 [12 月 3 日交接](AI-HANDOFF-2026-12-03-PIPER-EE-SB.md)，M6 用专项研究线和其历史交接。
+1. 按任务线读取最新交接。后训练或 102 采集台看 [12 月 5 日 M5-P21-Prefix 交接](AI-HANDOFF-2026-12-05-M5-P21-PREFIX.md)，Piper 用 [12 月 3 日交接](AI-HANDOFF-2026-12-03-PIPER-EE-SB.md)，M6 用专项研究线和历史交接。
 2. 如果处理 M6，阅读 `docs/research-lines/M6-RGBD.md`。
 3. 如果处理 Piper 混训，先读 [12 月 3 日交接](AI-HANDOFF-2026-12-03-PIPER-EE-SB.md)，再按其中链接进入 113 手册或训练设计。
 4. 根据具体任务检查 `code/` 下的正式 overlay；若版本不明，回到 `code/snapshots/` 或实验线的原始归档。
@@ -89,7 +91,7 @@
 ```text
 你现在接手 NERO × XR-1 实验仓库。请先完整阅读 AGENTS.md、README.md、docs/AI-START-HERE.md，再阅读本轮任务对应的最新交接和研究线文档。
 
-不要要求我重复项目背景。请严格区分 M6 RGB-D 与 Piper + NERO EE-SB 两条平行实验线；区分已在仓库验证、用户报告、历史快照、研究建议和未知事项。先检查仓库现有代码和文档，不要凭印象重写。
+不要要求我重复项目背景。请严格区分 M5 Phase 2.1 后训练、M6 RGB-D 与 Piper + NERO EE-SB 三条实验线；区分已在仓库验证、用户报告、历史快照、研究建议和未知事项。先检查仓库现有代码和文档，不要凭印象重写。
 
 除非我明确要求，不要启动 Atlas 训练、停止任何共享进程/容器、修改 102/113 在线服务或执行 NERO 真机动作。所有远端资源状态必须实时核对。
 
