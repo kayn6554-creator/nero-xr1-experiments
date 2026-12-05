@@ -17,6 +17,27 @@ python3 piper_step_flag.py \
 
 ## 接入短跑
 
+若上游只有整段子任务编号，可从现有视频人工标出阶段完成帧，再训练 Piper 的完成 Flag：
+
+~~~bash
+python3 review_flags.py prepare --output /mnt/panhe/piper-flag-review --clips
+~~~
+
+这条命令从候选 Piper 训练集中按阶段最多选四条唯一匹配的成功测量片段，生成 `review.tsv`。带 `--clips` 时需要 FFmpeg；省略此参数会打印原始视频及起始帧索引。短片从轨迹末尾往前取 65 帧。若完成事件更早，可用新的输出目录及更大的 `--tail-frames` 重做。
+
+把画面中子任务确认完成的第一帧写入 `completion_frame`，使用训练 episode 的零基帧号。短片播放器的零基帧号加上 `clip_first_episode_frame` 就是训练帧号。完成后必须还有至少两帧实际数据（包含完成帧），无法判断的行留空。这里训练的是人工核对的子任务完成边界。
+
+已获分配卡后启动 300 步短训。以下是八卡示例：
+
+~~~bash
+ASCEND_RT_VISIBLE_DEVICES=0,1,2,3,4,5,6,7 \
+  bash train_atlas.sh /mnt/panhe/piper-flag-review/review.tsv
+~~~
+
+启动器先验证标注表，再建立隔离 XR-1 工作目录并在 tmux 挂载训练。空标注表在载入模型和分配 NPU 前退出。采样后零有效 Piper 正例也会退出。若 `nero-step-prompt-formal` 还在同一台 Atlas 上运行，请先核对其卡分配。此启动器不会结束已有任务。
+
+如果已经从上游审计直接获得逐帧标签，可用以下手动入口：
+
 把本目录两个 Python 文件放在同一个目录，在 Atlas 上对一份独立的 XR-1 训练检出目录执行：
 
 ~~~bash
