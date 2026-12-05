@@ -1,6 +1,6 @@
 # 平行实验线：Piper V2 + NERO EE-SB 混合训练，并在 NERO 真机验收
 
-> Piper 当前训练与部署状态见 [2026-12-03 交接](../AI-HANDOFF-2026-12-03-PIPER-EE-SB.md)。下文保留原训练前记录及设计细节。
+> Piper 当前部署和 6718 真机证据见 [2026-12-05 交接](../AI-HANDOFF-2026-12-05-PIPER-EE-SB-6718.md)。原混训完成及迁移见 [2026-12-03 交接](../AI-HANDOFF-2026-12-03-PIPER-EE-SB.md)。下文保留原训练前记录及设计细节。
 
 **工程包：** `nero-piper-ee-mix-v0.2.0-preview`  
 **Atlas 导出：** `2026-11-26`  

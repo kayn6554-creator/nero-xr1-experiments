@@ -43,7 +43,7 @@
 - 数据：2 份 NERO 索引 + 1 份 Piper V2 索引；真实 JsonDataset 扫描得到 486,500 个 Dwell Filter 后有效 anchor。
 - 训练计划：8 个 NPU 逻辑设备、每卡 batch 10、accumulation 1、3 Epoch，18,246 optimizer steps。
 - 样本验证：NERO 与 Piper 各一条真实 JSON、State/Action/Mask 和两路图像解码通过。
-- 当前：原混训跑完 18,246 步，已有 step18000 权重。项目负责人确认 113 部署完成。阶段加权版仍待 Atlas 资源。见 [12 月 3 日交接](AI-HANDOFF-2026-12-03-PIPER-EE-SB.md)。
+- 当前：原混训跑完 18,246 步，已有 step18000 权重。负责人现场确认 6718 修复候选跑通一次称重任务。当前排查约 9.3 s 的单块推理往返耗时。阶段加权版仍待 Atlas 资源。见 [12 月 5 日 6718 交接](AI-HANDOFF-2026-12-05-PIPER-EE-SB-6718.md)。
 - 不要把此线误认为 M6，也不要将 M5 checkpoint 误作本线的初始化权重。本线当前模型配置从 XR1 基础预训练权重初始化。
 
 详见 `docs/research-lines/PIPER-NERO-EE-MIX.md`。
@@ -51,9 +51,9 @@
 
 ## 3. 建议的新对话工作顺序
 
-1. 按任务线读取最新交接。后训练或 102 采集台看 [12 月 5 日 M5-P21-Prefix 交接](AI-HANDOFF-2026-12-05-M5-P21-PREFIX.md)，Piper 用 [12 月 3 日交接](AI-HANDOFF-2026-12-03-PIPER-EE-SB.md)，M6 用专项研究线和历史交接。
+1. 按任务线读取最新交接。后训练或 102 采集台看 [12 月 5 日 M5-P21-Prefix 交接](AI-HANDOFF-2026-12-05-M5-P21-PREFIX.md)，Piper 用 [12 月 5 日 6718 交接](AI-HANDOFF-2026-12-05-PIPER-EE-SB-6718.md)，M6 用专项研究线和历史交接。
 2. 如果处理 M6，阅读 `docs/research-lines/M6-RGBD.md`。
-3. 如果处理 Piper 混训，先读 [12 月 3 日交接](AI-HANDOFF-2026-12-03-PIPER-EE-SB.md)，再按其中链接进入 113 手册或训练设计。
+3. 如果处理 Piper 混训，先读 [12 月 5 日 6718 交接](AI-HANDOFF-2026-12-05-PIPER-EE-SB-6718.md)，再按其中链接进入 113 手册或训练设计。
 4. 根据具体任务检查 `code/` 下的正式 overlay；若版本不明，回到 `code/snapshots/` 或实验线的原始归档。
 5. 先做只读检查、代码审查和本地单元测试。Atlas、113 和真机操作必须按实时资源与权限重新确认。
 
@@ -120,4 +120,4 @@ bash experiments/piper-nero-ee-mix/run_companion_tests.sh
 
 ## 2026-12-01 历史复核
 
-[实际复核报告](REPO-AUDIT-2026-12-01.md)及逐文件清单用于核对原归档。Piper 现场状态以 [12 月 3 日交接](AI-HANDOFF-2026-12-03-PIPER-EE-SB.md)为准。
+[实际复核报告](REPO-AUDIT-2026-12-01.md)及逐文件清单用于核对原归档。Piper 现场状态以 [12 月 5 日 6718 交接](AI-HANDOFF-2026-12-05-PIPER-EE-SB-6718.md)为准。

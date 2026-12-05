@@ -6,7 +6,7 @@ This repository is a long-running robotics experiment archive and working overla
 
 1. `README.md` — current repository map and active workstreams.
 2. `docs/AI-START-HERE.md` — onboarding path for a new AI session.
-3. For M5 Phase 2.1 or collector Web version checks, read `docs/AI-HANDOFF-2026-12-05-M5-P21-PREFIX.md`. For Piper, read `docs/AI-HANDOFF-2026-12-03-PIPER-EE-SB.md` for current status and evidence. For M6, read its research-line document and the dated historical handoff.
+3. For M5 Phase 2.1 or collector Web version checks, read `docs/AI-HANDOFF-2026-12-05-M5-P21-PREFIX.md`. For Piper, read `docs/AI-HANDOFF-2026-12-05-PIPER-EE-SB-6718.md` for current status and evidence. For M6, read its research-line document and the dated historical handoff.
 4. The relevant workstream document:
    - M6 RGB-D: `docs/research-lines/M6-RGBD.md`
    - Piper + NERO EE mixed training: `docs/research-lines/PIPER-NERO-EE-MIX.md`
@@ -32,7 +32,7 @@ Do not treat an old conversation summary, historical README paragraph, source sn
 - It changes the training action/state representation to `nero_ee_sb`: a 60-dimensional container with 10 valid State dimensions and 9 valid Action dimensions.
 - Piper samples must mask NERO-only elbow and Step Flag supervision.
 - It currently starts from the base Xiaomi-Robotics-1-5B pretrained weights, not the M5 Epoch-3 checkpoint.
-- The original training reached 18,246 steps. The latest located checkpoint is step 18,000. The project owner confirmed deployment to 113. Read the December 3 handoff for the available evidence and follow-up checks. The phase-weighted variant remains on its experiment branch.
+- The original training reached 18,246 steps. The latest located checkpoint is step 18,000. The project owner confirmed deployment to 113. Read the December 5 Piper handoff for the 6718 candidate, the reported weigh run, and latency follow-up. The December 3 handoff records the training and transfer. The phase-weighted variant remains on its experiment branch.
 - Do not combine the Piper data mix with M6 RGB-D until both lines have been independently validated.
 
 ## Evidence labels
