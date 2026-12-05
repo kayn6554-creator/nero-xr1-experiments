@@ -181,7 +181,19 @@ PHASE21_PREFIX_PRESET = {
     "step_prompt": True, "exec_steps": 10, "slow": 2.0, "gripper_mode": "absolute",
     "note": "M5 Phase 2.1 prefix · step1000 · 先检查连接，再空跑",
 }
-CURRENT_PRESETS = (PHASE21_PREFIX_PRESET, PIPER_EE_SB_PRESET)
+PIPER_EE_SB_CANDIDATE_PRESETS = (
+    {
+        "name": "Piper-EE-SB-18000-IK0", "host": "127.0.0.1", "port": 6718,
+        "step_prompt": False, "exec_steps": 30, "slow": 1.0, "gripper_mode": "absolute",
+        "note": "IK/夹爪修复对照 · 102 SSH 转发 · Step Flag 边界人工确认",
+    },
+    {
+        "name": "Piper-EE-SB-18000-FAST", "host": "127.0.0.1", "port": 6719,
+        "step_prompt": False, "exec_steps": 30, "slow": 1.0, "gripper_mode": "absolute",
+        "note": "视觉 patch 加速候选 · 102 SSH 转发 · 先空跑，再真机评测",
+    },
+)
+CURRENT_PRESETS = (PHASE21_PREFIX_PRESET, PIPER_EE_SB_PRESET, *PIPER_EE_SB_CANDIDATE_PRESETS)
 DEFAULT_PRESETS = [
     {"name": "M0", "host": "172.16.11.115", "port": 6699, "step_prompt": False, "exec_steps": 30, "slow": 2,
      "gripper_mode": "delta", "note": "学长基线 epoch3（= 周六的 E0）"},

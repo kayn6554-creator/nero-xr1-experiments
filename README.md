@@ -12,7 +12,7 @@ NERO 七关节单臂上的 Xiaomi-Robotics-1（XR-1）下游适配、训练、�
 |---|---|---|---|
 | **M5 Phase 2.1 prefix** | 失败遥操作中已成功完成的前几步能否改善 NERO 策略 | 113 正式训练已完成 1,000 步。6717 预设已纳入仓库，线上部署等待实机核验 | 从 M5 Phase 1 合并权重继续，以 RGB、七关节与夹爪运行，保留 Step Flag |
 | **M6 RGB-D** | 深度信息是否改善 NERO 的空间理解、接近和接触动作 | 设计与数据接入准备 | 以 M5 为基线，保持 `nero_joint_sb` / 30-step / Step Flag；只扩展 RGB-D |
-| **Piper + NERO EE-SB 混训** | Piper V2 数据能否增强 NERO 策略 | 原混训已完成。6718 修复候选用 step18000 跑通一次称重真机任务，由负责人现场确认。下一步定位约 9.3 s 的单块推理往返耗时 | 独立 `nero_ee_sb` 动作/状态空间，NERO 是最终部署目标 |
+| **Piper + NERO EE-SB 混训** | Piper V2 数据能否增强 NERO 策略 | 原混训已完成。6718 修复候选用 step18000 跑通一次称重真机任务，由负责人现场确认。6719 连接已确认，离线单块中位耗时从 9.122 s 降至 0.340 s，待同场景真机对照 | 独立 `nero_ee_sb` 动作/状态空间，NERO 是最终部署目标 |
 
 M6 第一阶段只验证 RGB-D。Piper 混训采用 XR-1 预训练权重和独立的 EE-SB 契约。M5-P21-Prefix 的训练设计和代码由 [后训练仓库](https://github.com/kayn6554-creator/nero-xr1-feedback-posttraining) 维护。
 
@@ -20,6 +20,7 @@ M6 第一阶段只验证 RGB-D。Piper 混训采用 XR-1 预训练权重和独�
 
 - [新 AI 接手指南](docs/AI-START-HERE.md)
 - [M5-P21-Prefix 与 102 采集台版本核对](docs/AI-HANDOFF-2026-12-05-M5-P21-PREFIX.md)
+- [Piper EE-SB 6719 加速实测与 102 网页预设](docs/PIPER-EE-SB-6719-FAST.md)
 - [Piper EE-SB 6718 修复、称重真机记录与耗时](docs/AI-HANDOFF-2026-12-05-PIPER-EE-SB-6718.md)
 - [Piper EE-SB 训练结果与 113 部署交接](docs/AI-HANDOFF-2026-12-03-PIPER-EE-SB.md)
 - [NERO 遥操作失败数据归档与训练接入交接](docs/AI-HANDOFF-2026-12-03-NERO-FAILURE-DATA.md)
