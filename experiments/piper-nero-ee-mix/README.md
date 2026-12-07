@@ -10,6 +10,7 @@
 ## 当前运行入口
 
 - [原混训结果与证据](../../docs/AI-HANDOFF-2026-12-03-PIPER-EE-SB.md)
+- [从原混训权重进行 NERO 分步指令微调](../../docs/AI-HANDOFF-2026-12-07-NERO-EE-SB-STEP-PROMPT.md) · [Atlas 启动脚本](nero-step-prompt/atlas-nero-step-prompt.sh)
 - [step18000 到 113 的传输、恢复和验收](deploy-step18000/README.md)
 - [阶段加权新版训练分支](https://github.com/kayn6554-creator/nero-xr1-experiments/tree/experiment/piper-phase-supervision)
 

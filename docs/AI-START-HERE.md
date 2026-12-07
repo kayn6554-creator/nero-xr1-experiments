@@ -39,6 +39,7 @@
 
 - 目标：让 Piper V2 左臂数据增强 NERO 策略，最终在 NERO 真机上评估。
 - 训练表示：统一 EE State/Action，布局 `nero_ee_sb`。
+- NERO 分步微调由本线原混训的 step18000 初始化，Atlas 已启动训练。见 [12 月 7 日分步微调交接](AI-HANDOFF-2026-12-07-NERO-EE-SB-STEP-PROMPT.md)。
 - 当前环境：Atlas 独立 `.venv-piper-ef` 已搭建，核心依赖导入通过。
 - 数据：2 份 NERO 索引 + 1 份 Piper V2 索引；真实 JsonDataset 扫描得到 486,500 个 Dwell Filter 后有效 anchor。
 - 训练计划：8 个 NPU 逻辑设备、每卡 batch 10、accumulation 1、3 Epoch，18,246 optimizer steps。
