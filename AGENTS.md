@@ -6,7 +6,7 @@ This repository is a long-running robotics experiment archive and working overla
 
 1. `README.md` — current repository map and active workstreams.
 2. `docs/AI-START-HERE.md` — onboarding path for a new AI session.
-3. For M5 Phase 2.1 or collector Web version checks, read `docs/AI-HANDOFF-2026-12-05-M5-P21-PREFIX.md`. For Piper, read `docs/AI-HANDOFF-2026-12-05-PIPER-EE-SB-6718.md` for current status and evidence. For M6, read its research-line document and the dated historical handoff.
+3. For D0 read [current handoff](docs/D0-HANDOFF.md) and [experiment guide](experiments/ee-sb-d0/README.md) before inspecting logs. For M5 Phase 2.1 or collector Web version checks, read `docs/AI-HANDOFF-2026-12-05-M5-P21-PREFIX.md`. For Piper, read `docs/AI-HANDOFF-2026-12-05-PIPER-EE-SB-6718.md` for current status and evidence. For M6, read its research-line document and the dated historical handoff.
 4. The relevant workstream document:
    - M6 RGB-D: `docs/research-lines/M6-RGBD.md`
    - Piper + NERO EE mixed training: `docs/research-lines/PIPER-NERO-EE-MIX.md`
@@ -14,7 +14,14 @@ This repository is a long-running robotics experiment archive and working overla
 
 Do not treat an old conversation summary, historical README paragraph, source snapshot, or experiment package as more authoritative than the latest dated handoff.
 
-## Two active workstreams — keep them separate
+## Workstream boundaries
+
+### D0: EE-SB RGB-D fine-tuning (2026-12-21)
+
+- The owner reported launch. Check existing logs first. Never infer smoke success, live status or checkpoints from setup, elapsed time or the launch template.
+- D0 starts from Piper + NERO step18000, uses NERO-only successful RGB-D episodes, keeps nero_ee_sb and Step Flag, and disables Step Prompt. It is separate from the M5-derived M6 design.
+- For status requests use read-only inspection. Do not run prepare, smoke, train or auto_train.sh against an existing job. Keep the 6719 RGB service unchanged.
+- The paired dataset has 387 training and 42 held-out episodes. See the dated handoff for evidence and limitations.
 
 ### M6: NERO RGB-D perception extension
 
