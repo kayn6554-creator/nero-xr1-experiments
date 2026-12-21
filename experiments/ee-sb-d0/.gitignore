@@ -1,0 +1,12 @@
+__pycache__/
+*.log
+*.pyz
+*.zip
+*.npy
+*.pt
+*.ckpt
+cache/
+work/
+smoke-*/
+train-*/
+cpu-*/
