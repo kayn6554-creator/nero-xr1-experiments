@@ -2,14 +2,17 @@
 
 NERO 七关节单臂上的 Xiaomi-Robotics-1（XR-1）下游适配、训练、部署与真实机器人实验档案。仓库保存项目自有改动、配置、补丁、代码快照、实验协议和 AI 交接材料；不包含完整实验室上游仓库、数据集、模型权重或运行环境。
 
-> **新 AI / 新同学请先读：** [`AGENTS.md`](AGENTS.md) → [`docs/AI-START-HERE.md`](docs/AI-START-HERE.md) → 按任务选择 [M5-P21-Prefix](docs/AI-HANDOFF-2026-12-05-M5-P21-PREFIX.md) 或 [Piper EE-SB](docs/AI-HANDOFF-2026-12-05-PIPER-EE-SB-6718.md) 交接。
+> **正在接手 D0 训练？** 先看 [D0 现场交接和只读检查](docs/D0-HANDOFF.md)，再看 [代码与复现](experiments/ee-sb-d0/README.md)。负责人已报告启动，先查日志，避免重复运行。
 
-## 当前项目状态（2026-12-07）
+新 AI / 新同学请先读 [AGENTS.md](AGENTS.md) 和 [接手指南](docs/AI-START-HERE.md)，再按下表选择实验线。
 
-既有主线已经迭代到 M5 Step Flag。下表列出三条各自独立的后续实验线。
+## 项目状态（2026-12-21）
+
+既有主线已经迭代到 M5 Step Flag。下表列出四项后续实验及其权重来源。
 
 | 实验线 | 研究问题 | 当前状态 | 核心约束 |
 |---|---|---|---|
+| [**EE-SB-D0 RGB-D**](docs/D0-HANDOFF.md) | 真深度能否帮助 NERO 末端操作 | 429 条配对，CPU 检查通过。负责人报告已启动，具体阶段待核 | 原混训 step18000 → NERO 成功轨迹微调，深度残差进入 DiT |
 | **M5 Phase 2.1 prefix** | 失败遥操作中已成功完成的前几步能否改善 NERO 策略 | 113 正式训练已完成 1,000 步。6717 预设已纳入仓库，线上部署等待实机核验 | 从 M5 Phase 1 合并权重继续，以 RGB、七关节与夹爪运行，保留 Step Flag |
 | **M6 RGB-D** | 深度信息是否改善 NERO 的空间理解、接近和接触动作 | 设计与数据接入准备 | 以 M5 为基线，保持 `nero_joint_sb` / 30-step / Step Flag；只扩展 RGB-D |
 | **Piper + NERO EE-SB 混训** | Piper V2 数据能否增强 NERO 策略 | 原混训已完成。6718 修复候选用 step18000 跑通一次称重真机任务，由负责人现场确认。6719 连接已确认，离线单块中位耗时从 9.122 s 降至 0.340 s，待同场景真机对照。由该权重初始化的 NERO 分步指令微调已在 Atlas 启动 | 独立 `nero_ee_sb` 动作/状态空间，NERO 是最终部署目标 |
