@@ -19,7 +19,7 @@ for fail in ('smoke','train','neither'):
         assert invoke().returncode!=0
         expected=['smoke'] if fail=='smoke' else ['smoke','train']
         assert (root/'called').read_text().splitlines()==expected
-        report=subprocess.check_output([sys.executable,str(here/'inspect.py'),tmp],text=True)
+        report=subprocess.check_output([sys.executable,str(here/'d0_status.py'),tmp],text=True)
         assert ('TRAINING COMPLETED' in report)==(fail=='neither'),report
         assert ('[FAILED]' in report)==(fail!='neither'),report
 print('PASS mock launch, failure propagation, duplicate prevention, log inspection')
