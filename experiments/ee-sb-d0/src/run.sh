@@ -61,8 +61,14 @@ weight=$(find "$run/output" -type f -path "*/epoch*-step$steps.ckpt/*/mp_rank_00
 grep -Eq "max_steps[[:space:]]*=[[:space:]]*$steps[^0-9].*reached" "$run/train.log"
 "$py" - "$run/train.log" <<'PY'
 import math,re,sys
-a=[float(v) for v in re.findall(r'D0 gradient\s+\d+\s+([\w.+-]+)',open(sys.argv[1]).read())]
-if not a or not all(map(math.isfinite,a)) or max(a)<=0: raise SystemExit('Check depth gradients')
+log=open(sys.argv[1],errors='replace').read()
+rows=re.findall(r'D0 gradient[ \t]+(\d+)[ \t]+([^\s]+)',log)
+print("D0 gradient records",rows[:10],flush=True)
+if not rows: raise SystemExit('No readable D0 gradient records. Inspect rank 0 hook and train.log')
+try: a=[float(v) for _,v in rows]
+except ValueError: raise SystemExit('Malformed D0 gradient record. Inspect train.log for interleaved output')
+if not all(map(math.isfinite,a)): raise SystemExit('Non-finite D0 gradient')
+if min(a)<0 or max(a)<=0: raise SystemExit('No valid positive D0 gradient norm')
 PY
 "$py" "$home/verify.py" "$weight"
 if [[ $mode == smoke ]]; then echo "$signature" > "$home/smoke.ok"; fi
