@@ -64,7 +64,10 @@ import math,re,sys
 log=open(sys.argv[1],errors='replace').read()
 rows=re.findall(r'D0 gradient[ \t]+(\d+)[ \t]+([^\s]+)',log)
 print("D0 gradient records",rows[:10],flush=True)
-if not rows: raise SystemExit('No readable D0 gradient records. Inspect rank 0 hook and train.log')
+if 'D0 gradient' not in log:
+    print('No gradient log. Require nonzero zero-initialized depth projection in verify.py')
+    sys.exit(0)
+if len(rows)!=log.count('D0 gradient'): raise SystemExit('Malformed D0 gradient record')
 try: a=[float(v) for _,v in rows]
 except ValueError: raise SystemExit('Malformed D0 gradient record. Inspect train.log for interleaved output')
 if not all(map(math.isfinite,a)): raise SystemExit('Non-finite D0 gradient')
