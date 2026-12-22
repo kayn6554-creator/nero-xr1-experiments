@@ -4,6 +4,7 @@ import sys, shutil, ast
 root,out=map(lambda x:P(x).resolve(),sys.argv[1:3])
 if out.is_relative_to(root): raise ValueError('stage outside XR1')
 out.mkdir(exist_ok=False,parents=True)
+(out/'assets').mkdir()  # XR-1 writes its runtime config here.
 for name in ['mibot','configs','tools','scripts']:
     shutil.copytree(root/name,out/name,ignore=shutil.ignore_patterns('__pycache__','.git','*.ckpt','*.pt','*.log','.venv*','*.safetensors'))
 for name in ['pyproject.toml','.project-root']:
@@ -49,7 +50,7 @@ patch('models/runner/base_runner.py',[
             raise RuntimeError("DiT frozen unexpectedly")
         def report_depth_grad(g):
             if self.global_step < 3 and self.global_rank == 0:
-                print("D0 gradient",self.global_step,float(g.detach().float().norm()),flush=True)
+                print(f"D0 gradient {self.global_step} {float(g.detach().float().norm())}",flush=True)
             return g
         self.model.depth_encoder[-1].weight.register_hook(report_depth_grad)
         statistics = getattr(self.model, "parameter_statistics", None)''')])
